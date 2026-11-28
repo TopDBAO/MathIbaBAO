@@ -1,0 +1,2070 @@
+{
+  "version": 1,
+  "source": "User-provided Complete Mathematics Topic Catalog",
+  "sectionCount": 14,
+  "topicCount": 280,
+  "templateTargetRange": [
+    15,
+    30
+  ],
+  "sections": [
+    {
+      "number": 1,
+      "name": "Numbers & Operations",
+      "grade": "Grades 1–6",
+      "topics": [
+        {
+          "id": "s01-01-counting-and-number-recognition",
+          "name": "Counting and Number Recognition",
+          "order": 1,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-02-place-value",
+          "name": "Place Value",
+          "order": 2,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-03-comparing-and-ordering-numbers",
+          "name": "Comparing and Ordering Numbers",
+          "order": 3,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-04-number-lines",
+          "name": "Number Lines",
+          "order": 4,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-05-odd-and-even-numbers",
+          "name": "Odd and Even Numbers",
+          "order": 5,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-06-rounding-numbers",
+          "name": "Rounding Numbers",
+          "order": 6,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-07-addition-of-whole-numbers",
+          "name": "Addition of Whole Numbers",
+          "order": 7,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-08-subtraction-of-whole-numbers",
+          "name": "Subtraction of Whole Numbers",
+          "order": 8,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-09-multiplication-of-whole-numbers",
+          "name": "Multiplication of Whole Numbers",
+          "order": 9,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-10-division-of-whole-numbers",
+          "name": "Division of Whole Numbers",
+          "order": 10,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-11-order-of-operations-pemdas",
+          "name": "Order of Operations (PEMDAS)",
+          "order": 11,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-12-factors-and-multiples",
+          "name": "Factors and Multiples",
+          "order": 12,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-13-prime-and-composite-numbers",
+          "name": "Prime and Composite Numbers",
+          "order": 13,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-14-divisibility-rules",
+          "name": "Divisibility Rules",
+          "order": 14,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-15-greatest-common-factor-gcf",
+          "name": "Greatest Common Factor (GCF)",
+          "order": 15,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-16-least-common-multiple-lcm",
+          "name": "Least Common Multiple (LCM)",
+          "order": 16,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-17-integers-and-integer-operations",
+          "name": "Integers and Integer Operations",
+          "order": 17,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-18-absolute-value",
+          "name": "Absolute Value",
+          "order": 18,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-19-exponents-and-powers",
+          "name": "Exponents and Powers",
+          "order": 19,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s01-20-properties-of-arithmetic-operations",
+          "name": "Properties of Arithmetic Operations",
+          "order": 20,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        }
+      ]
+    },
+    {
+      "number": 2,
+      "name": "Fractions & Decimals",
+      "grade": "Grades 3–8",
+      "topics": [
+        {
+          "id": "s02-01-understanding-fractions",
+          "name": "Understanding Fractions",
+          "order": 1,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-02-proper-improper-and-mixed-fractions",
+          "name": "Proper, Improper, and Mixed Fractions",
+          "order": 2,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s02-03-equivalent-fractions",
+          "name": "Equivalent Fractions",
+          "order": 3,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s02-04-simplifying-fractions",
+          "name": "Simplifying Fractions",
+          "order": 4,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-05-comparing-and-ordering-fractions",
+          "name": "Comparing and Ordering Fractions",
+          "order": 5,
+          "templateTarget": 15,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-06-converting-mixed-numbers-to-improper-fractions",
+          "name": "Converting Mixed Numbers to Improper Fractions",
+          "order": 6,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-07-converting-improper-fractions-to-mixed-numbers",
+          "name": "Converting Improper Fractions to Mixed Numbers",
+          "order": 7,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s02-08-addition-of-fractions",
+          "name": "Addition of Fractions",
+          "order": 8,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-09-subtraction-of-fractions",
+          "name": "Subtraction of Fractions",
+          "order": 9,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-10-multiplication-of-fractions",
+          "name": "Multiplication of Fractions",
+          "order": 10,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-11-division-of-fractions",
+          "name": "Division of Fractions",
+          "order": 11,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s02-12-understanding-decimal-numbers",
+          "name": "Understanding Decimal Numbers",
+          "order": 12,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-13-decimal-place-value",
+          "name": "Decimal Place Value",
+          "order": 13,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-14-comparing-and-ordering-decimals",
+          "name": "Comparing and Ordering Decimals",
+          "order": 14,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-15-rounding-decimals",
+          "name": "Rounding Decimals",
+          "order": 15,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s02-16-addition-of-decimals",
+          "name": "Addition of Decimals",
+          "order": 16,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-17-subtraction-of-decimals",
+          "name": "Subtraction of Decimals",
+          "order": 17,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-18-multiplication-of-decimals",
+          "name": "Multiplication of Decimals",
+          "order": 18,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s02-19-division-of-decimals",
+          "name": "Division of Decimals",
+          "order": 19,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s02-20-converting-fractions-decimals-and-percentages",
+          "name": "Converting Fractions, Decimals, and Percentages",
+          "order": 20,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        }
+      ]
+    },
+    {
+      "number": 3,
+      "name": "Geometry",
+      "grade": "Grades 3–10",
+      "topics": [
+        {
+          "id": "s03-01-points-lines-and-planes",
+          "name": "Points, Lines, and Planes",
+          "order": 1,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-02-line-segments-and-rays",
+          "name": "Line Segments and Rays",
+          "order": 2,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-03-parallel-and-perpendicular-lines",
+          "name": "Parallel and Perpendicular Lines",
+          "order": 3,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-04-angles-and-angle-measurement",
+          "name": "Angles and Angle Measurement",
+          "order": 4,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-05-types-of-angles",
+          "name": "Types of Angles",
+          "order": 5,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s03-06-angle-relationships",
+          "name": "Angle Relationships",
+          "order": 6,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-07-complementary-and-supplementary-angles",
+          "name": "Complementary and Supplementary Angles",
+          "order": 7,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-08-polygons",
+          "name": "Polygons",
+          "order": 8,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-09-triangles-and-their-classification",
+          "name": "Triangles and Their Classification",
+          "order": 9,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-10-triangle-angle-properties",
+          "name": "Triangle Angle Properties",
+          "order": 10,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-11-quadrilaterals",
+          "name": "Quadrilaterals",
+          "order": 11,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-12-properties-of-parallelograms",
+          "name": "Properties of Parallelograms",
+          "order": 12,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-13-properties-of-rectangles-squares-and-rhombuses",
+          "name": "Properties of Rectangles, Squares, and Rhombuses",
+          "order": 13,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-14-regular-and-irregular-polygons",
+          "name": "Regular and Irregular Polygons",
+          "order": 14,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-15-perimeter-of-geometric-figures",
+          "name": "Perimeter of Geometric Figures",
+          "order": 15,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-16-area-of-basic-shapes",
+          "name": "Area of Basic Shapes",
+          "order": 16,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-17-circumference-and-area-of-circles",
+          "name": "Circumference and Area of Circles",
+          "order": 17,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-18-surface-area-of-3d-figures",
+          "name": "Surface Area of 3D Figures",
+          "order": 18,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-19-volume-of-3d-figures",
+          "name": "Volume of 3D Figures",
+          "order": 19,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s03-20-geometric-transformations-translation-reflection-rotation-dilation",
+          "name": "Geometric Transformations (Translation, Reflection, Rotation, Dilation)",
+          "order": 20,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        }
+      ]
+    },
+    {
+      "number": 4,
+      "name": "Ratios & Proportions",
+      "grade": "Grades 5–9",
+      "topics": [
+        {
+          "id": "s04-01-understanding-ratios",
+          "name": "Understanding Ratios",
+          "order": 1,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-02-writing-ratios-in-different-forms",
+          "name": "Writing Ratios in Different Forms",
+          "order": 2,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-03-simplifying-ratios",
+          "name": "Simplifying Ratios",
+          "order": 3,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-04-comparing-ratios",
+          "name": "Comparing Ratios",
+          "order": 4,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-05-equivalent-ratios",
+          "name": "Equivalent Ratios",
+          "order": 5,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-06-ratio-tables",
+          "name": "Ratio Tables",
+          "order": 6,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-07-unit-rates",
+          "name": "Unit Rates",
+          "order": 7,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-08-rates-and-their-applications",
+          "name": "Rates and Their Applications",
+          "order": 8,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-09-proportions",
+          "name": "Proportions",
+          "order": 9,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-10-solving-proportions",
+          "name": "Solving Proportions",
+          "order": 10,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-11-direct-proportionality",
+          "name": "Direct Proportionality",
+          "order": 11,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-12-inverse-proportionality",
+          "name": "Inverse Proportionality",
+          "order": 12,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-13-scale-drawings",
+          "name": "Scale Drawings",
+          "order": 13,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-14-map-scales",
+          "name": "Map Scales",
+          "order": 14,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-15-ratios-in-measurements",
+          "name": "Ratios in Measurements",
+          "order": 15,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-16-percentages",
+          "name": "Percentages",
+          "order": 16,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-17-converting-fractions-to-percentages",
+          "name": "Converting Fractions to Percentages",
+          "order": 17,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-18-converting-decimals-to-percentages",
+          "name": "Converting Decimals to Percentages",
+          "order": 18,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s04-19-percentage-increase-and-decrease",
+          "name": "Percentage Increase and Decrease",
+          "order": 19,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s04-20-real-life-applications-of-ratios-and-proportions",
+          "name": "Real-Life Applications of Ratios and Proportions",
+          "order": 20,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        }
+      ]
+    },
+    {
+      "number": 5,
+      "name": "Pre-Algebra",
+      "grade": "Grades 6–8",
+      "topics": [
+        {
+          "id": "s05-01-introduction-to-variables",
+          "name": "Introduction to Variables",
+          "order": 1,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-02-algebraic-expressions",
+          "name": "Algebraic Expressions",
+          "order": 2,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-03-writing-expressions-from-words",
+          "name": "Writing Expressions from Words",
+          "order": 3,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-04-evaluating-algebraic-expressions",
+          "name": "Evaluating Algebraic Expressions",
+          "order": 4,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-05-combining-like-terms",
+          "name": "Combining Like Terms",
+          "order": 5,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-06-properties-of-real-numbers",
+          "name": "Properties of Real Numbers",
+          "order": 6,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-07-distributive-property",
+          "name": "Distributive Property",
+          "order": 7,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-08-simplifying-expressions",
+          "name": "Simplifying Expressions",
+          "order": 8,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-09-introduction-to-equations",
+          "name": "Introduction to Equations",
+          "order": 9,
+          "templateTarget": 16,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-10-one-step-equations",
+          "name": "One-Step Equations",
+          "order": 10,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-11-two-step-equations",
+          "name": "Two-Step Equations",
+          "order": 11,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-12-multi-step-equations",
+          "name": "Multi-Step Equations",
+          "order": 12,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-13-equations-with-variables-on-both-sides",
+          "name": "Equations with Variables on Both Sides",
+          "order": 13,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-14-introduction-to-inequalities",
+          "name": "Introduction to Inequalities",
+          "order": 14,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-15-solving-one-step-inequalities",
+          "name": "Solving One-Step Inequalities",
+          "order": 15,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-16-solving-multi-step-inequalities",
+          "name": "Solving Multi-Step Inequalities",
+          "order": 16,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-17-graphing-inequalities-on-number-lines",
+          "name": "Graphing Inequalities on Number Lines",
+          "order": 17,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-18-coordinate-plane-basics",
+          "name": "Coordinate Plane Basics",
+          "order": 18,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s05-19-patterns-and-sequences",
+          "name": "Patterns and Sequences",
+          "order": 19,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s05-20-introduction-to-functions-and-input-output-tables",
+          "name": "Introduction to Functions and Input-Output Tables",
+          "order": 20,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        }
+      ]
+    },
+    {
+      "number": 6,
+      "name": "Algebra",
+      "grade": "Grades 7–12",
+      "topics": [
+        {
+          "id": "s06-01-algebraic-expressions-and-notation",
+          "name": "Algebraic Expressions and Notation",
+          "order": 1,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-02-evaluating-algebraic-expressions",
+          "name": "Evaluating Algebraic Expressions",
+          "order": 2,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-03-simplifying-algebraic-expressions",
+          "name": "Simplifying Algebraic Expressions",
+          "order": 3,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s06-04-combining-like-terms",
+          "name": "Combining Like Terms",
+          "order": 4,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-05-polynomial-classification",
+          "name": "Polynomial Classification",
+          "order": 5,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-06-addition-and-subtraction-of-polynomials",
+          "name": "Addition and Subtraction of Polynomials",
+          "order": 6,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-07-multiplication-of-polynomials",
+          "name": "Multiplication of Polynomials",
+          "order": 7,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s06-08-division-of-polynomials",
+          "name": "Division of Polynomials",
+          "order": 8,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-09-special-products",
+          "name": "Special Products",
+          "order": 9,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-10-factoring-out-the-greatest-common-factor",
+          "name": "Factoring Out the Greatest Common Factor",
+          "order": 10,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-11-factoring-trinomials",
+          "name": "Factoring Trinomials",
+          "order": 11,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s06-12-factoring-difference-of-two-squares",
+          "name": "Factoring Difference of Two Squares",
+          "order": 12,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-13-factoring-sum-and-difference-of-cubes",
+          "name": "Factoring Sum and Difference of Cubes",
+          "order": 13,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-14-linear-equations",
+          "name": "Linear Equations",
+          "order": 14,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-15-linear-inequalities",
+          "name": "Linear Inequalities",
+          "order": 15,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s06-16-systems-of-linear-equations",
+          "name": "Systems of Linear Equations",
+          "order": 16,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-17-systems-of-linear-inequalities",
+          "name": "Systems of Linear Inequalities",
+          "order": 17,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-18-quadratic-equations",
+          "name": "Quadratic Equations",
+          "order": 18,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s06-19-rational-expressions-and-equations",
+          "name": "Rational Expressions and Equations",
+          "order": 19,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s06-20-functions-and-function-notation",
+          "name": "Functions and Function Notation",
+          "order": 20,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        }
+      ]
+    },
+    {
+      "number": 7,
+      "name": "Statistics",
+      "grade": "Grades 6–12",
+      "topics": [
+        {
+          "id": "s07-01-introduction-to-statistics",
+          "name": "Introduction to Statistics",
+          "order": 1,
+          "templateTarget": 17,
+          "difficultyBand": "Foundational"
+        },
+        {
+          "id": "s07-02-population-and-sample",
+          "name": "Population and Sample",
+          "order": 2,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-03-types-of-data",
+          "name": "Types of Data",
+          "order": 3,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-04-qualitative-and-quantitative-data",
+          "name": "Qualitative and Quantitative Data",
+          "order": 4,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-05-data-collection-methods",
+          "name": "Data Collection Methods",
+          "order": 5,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-06-frequency-tables",
+          "name": "Frequency Tables",
+          "order": 6,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-07-grouped-and-ungrouped-data",
+          "name": "Grouped and Ungrouped Data",
+          "order": 7,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-08-bar-graphs",
+          "name": "Bar Graphs",
+          "order": 8,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-09-line-graphs",
+          "name": "Line Graphs",
+          "order": 9,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-10-pie-charts",
+          "name": "Pie Charts",
+          "order": 10,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-11-histograms",
+          "name": "Histograms",
+          "order": 11,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-12-stem-and-leaf-plots",
+          "name": "Stem-and-Leaf Plots",
+          "order": 12,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-13-dot-plots",
+          "name": "Dot Plots",
+          "order": 13,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-14-mean",
+          "name": "Mean",
+          "order": 14,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-15-median",
+          "name": "Median",
+          "order": 15,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-16-mode",
+          "name": "Mode",
+          "order": 16,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-17-range",
+          "name": "Range",
+          "order": 17,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-18-quartiles-and-interquartile-range",
+          "name": "Quartiles and Interquartile Range",
+          "order": 18,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-19-variance-and-standard-deviation",
+          "name": "Variance and Standard Deviation",
+          "order": 19,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s07-20-interpreting-and-analyzing-statistical-data",
+          "name": "Interpreting and Analyzing Statistical Data",
+          "order": 20,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        }
+      ]
+    },
+    {
+      "number": 8,
+      "name": "Probability",
+      "grade": "Grades 7–12",
+      "topics": [
+        {
+          "id": "s08-01-introduction-to-probability",
+          "name": "Introduction to Probability",
+          "order": 1,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-02-random-experiments",
+          "name": "Random Experiments",
+          "order": 2,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-03-outcomes-and-sample-spaces",
+          "name": "Outcomes and Sample Spaces",
+          "order": 3,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s08-04-events",
+          "name": "Events",
+          "order": 4,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-05-simple-probability",
+          "name": "Simple Probability",
+          "order": 5,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-06-theoretical-probability",
+          "name": "Theoretical Probability",
+          "order": 6,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-07-experimental-probability",
+          "name": "Experimental Probability",
+          "order": 7,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s08-08-probability-scales",
+          "name": "Probability Scales",
+          "order": 8,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-09-complementary-events",
+          "name": "Complementary Events",
+          "order": 9,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-10-mutually-exclusive-events",
+          "name": "Mutually Exclusive Events",
+          "order": 10,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-11-non-mutually-exclusive-events",
+          "name": "Non-Mutually Exclusive Events",
+          "order": 11,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s08-12-independent-events",
+          "name": "Independent Events",
+          "order": 12,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-13-dependent-events",
+          "name": "Dependent Events",
+          "order": 13,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-14-compound-probability",
+          "name": "Compound Probability",
+          "order": 14,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-15-addition-rule-of-probability",
+          "name": "Addition Rule of Probability",
+          "order": 15,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s08-16-multiplication-rule-of-probability",
+          "name": "Multiplication Rule of Probability",
+          "order": 16,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-17-conditional-probability",
+          "name": "Conditional Probability",
+          "order": 17,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-18-tree-diagrams",
+          "name": "Tree Diagrams",
+          "order": 18,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s08-19-permutations",
+          "name": "Permutations",
+          "order": 19,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s08-20-combinations",
+          "name": "Combinations",
+          "order": 20,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        }
+      ]
+    },
+    {
+      "number": 9,
+      "name": "Coordinate Geometry",
+      "grade": "Grades 8–12",
+      "topics": [
+        {
+          "id": "s09-01-introduction-to-the-coordinate-plane",
+          "name": "Introduction to the Coordinate Plane",
+          "order": 1,
+          "templateTarget": 18,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-02-cartesian-coordinates",
+          "name": "Cartesian Coordinates",
+          "order": 2,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-03-plotting-points",
+          "name": "Plotting Points",
+          "order": 3,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-04-quadrants-and-coordinate-signs",
+          "name": "Quadrants and Coordinate Signs",
+          "order": 4,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-05-coordinates-of-points-on-axes",
+          "name": "Coordinates of Points on Axes",
+          "order": 5,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-06-distance-between-two-points",
+          "name": "Distance Between Two Points",
+          "order": 6,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-07-midpoint-of-a-line-segment",
+          "name": "Midpoint of a Line Segment",
+          "order": 7,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-08-slope-of-a-line",
+          "name": "Slope of a Line",
+          "order": 8,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-09-slope-from-two-points",
+          "name": "Slope from Two Points",
+          "order": 9,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-10-slope-from-a-graph",
+          "name": "Slope from a Graph",
+          "order": 10,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-11-slope-intercept-form",
+          "name": "Slope-Intercept Form",
+          "order": 11,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-12-point-slope-form",
+          "name": "Point-Slope Form",
+          "order": 12,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-13-standard-form-of-a-linear-equation",
+          "name": "Standard Form of a Linear Equation",
+          "order": 13,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-14-graphing-linear-equations",
+          "name": "Graphing Linear Equations",
+          "order": 14,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-15-parallel-lines-and-their-slopes",
+          "name": "Parallel Lines and Their Slopes",
+          "order": 15,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-16-perpendicular-lines-and-their-slopes",
+          "name": "Perpendicular Lines and Their Slopes",
+          "order": 16,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-17-equation-of-a-line-through-two-points",
+          "name": "Equation of a Line Through Two Points",
+          "order": 17,
+          "templateTarget": 19,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-18-distance-from-a-point-to-a-line",
+          "name": "Distance from a Point to a Line",
+          "order": 18,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-19-equations-of-circles",
+          "name": "Equations of Circles",
+          "order": 19,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s09-20-geometric-relationships-on-the-coordinate-plane",
+          "name": "Geometric Relationships on the Coordinate Plane",
+          "order": 20,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        }
+      ]
+    },
+    {
+      "number": 10,
+      "name": "Trigonometry",
+      "grade": "Grades 9–12",
+      "topics": [
+        {
+          "id": "s10-01-introduction-to-trigonometry",
+          "name": "Introduction to Trigonometry",
+          "order": 1,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s10-02-angles-in-degrees",
+          "name": "Angles in Degrees",
+          "order": 2,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-03-angles-in-radians",
+          "name": "Angles in Radians",
+          "order": 3,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-04-converting-degrees-to-radians",
+          "name": "Converting Degrees to Radians",
+          "order": 4,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s10-05-converting-radians-to-degrees",
+          "name": "Converting Radians to Degrees",
+          "order": 5,
+          "templateTarget": 20,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s10-06-right-triangle-trigonometry",
+          "name": "Right Triangle Trigonometry",
+          "order": 6,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-07-sine",
+          "name": "Sine",
+          "order": 7,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-08-cosine",
+          "name": "Cosine",
+          "order": 8,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-09-tangent",
+          "name": "Tangent",
+          "order": 9,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s10-10-reciprocal-trigonometric-ratios",
+          "name": "Reciprocal Trigonometric Ratios",
+          "order": 10,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-11-finding-missing-sides-of-right-triangles",
+          "name": "Finding Missing Sides of Right Triangles",
+          "order": 11,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-12-finding-missing-angles-of-right-triangles",
+          "name": "Finding Missing Angles of Right Triangles",
+          "order": 12,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-13-angles-of-elevation-and-depression",
+          "name": "Angles of Elevation and Depression",
+          "order": 13,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s10-14-special-right-triangles-30-60-90",
+          "name": "Special Right Triangles (30°–60°–90°)",
+          "order": 14,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-15-special-right-triangles-45-45-90",
+          "name": "Special Right Triangles (45°–45°–90°)",
+          "order": 15,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-16-unit-circle",
+          "name": "Unit Circle",
+          "order": 16,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-17-trigonometric-values-of-special-angles",
+          "name": "Trigonometric Values of Special Angles",
+          "order": 17,
+          "templateTarget": 21,
+          "difficultyBand": "Intermediate"
+        },
+        {
+          "id": "s10-18-trigonometric-identities",
+          "name": "Trigonometric Identities",
+          "order": 18,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-19-trigonometric-equations",
+          "name": "Trigonometric Equations",
+          "order": 19,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s10-20-graphs-of-sine-cosine-and-tangent",
+          "name": "Graphs of Sine, Cosine, and Tangent",
+          "order": 20,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        }
+      ]
+    },
+    {
+      "number": 11,
+      "name": "Precalculus",
+      "grade": "Grades 11–12",
+      "topics": [
+        {
+          "id": "s11-01-functions-and-function-notation",
+          "name": "Functions and Function Notation",
+          "order": 1,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-02-domain-and-range",
+          "name": "Domain and Range",
+          "order": 2,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-03-relations-and-functions",
+          "name": "Relations and Functions",
+          "order": 3,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-04-composite-functions",
+          "name": "Composite Functions",
+          "order": 4,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-05-inverse-functions",
+          "name": "Inverse Functions",
+          "order": 5,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-06-polynomial-functions",
+          "name": "Polynomial Functions",
+          "order": 6,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-07-rational-functions",
+          "name": "Rational Functions",
+          "order": 7,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-08-radical-functions",
+          "name": "Radical Functions",
+          "order": 8,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-09-exponential-functions",
+          "name": "Exponential Functions",
+          "order": 9,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-10-logarithmic-functions",
+          "name": "Logarithmic Functions",
+          "order": 10,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-11-exponential-and-logarithmic-equations",
+          "name": "Exponential and Logarithmic Equations",
+          "order": 11,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-12-transformations-of-functions",
+          "name": "Transformations of Functions",
+          "order": 12,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-13-graphing-polynomial-functions",
+          "name": "Graphing Polynomial Functions",
+          "order": 13,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-14-graphing-rational-functions",
+          "name": "Graphing Rational Functions",
+          "order": 14,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-15-sequences",
+          "name": "Sequences",
+          "order": 15,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-16-arithmetic-sequences-and-series",
+          "name": "Arithmetic Sequences and Series",
+          "order": 16,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-17-geometric-sequences-and-series",
+          "name": "Geometric Sequences and Series",
+          "order": 17,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-18-binomial-theorem",
+          "name": "Binomial Theorem",
+          "order": 18,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-19-limits-and-introduction-to-continuity",
+          "name": "Limits and Introduction to Continuity",
+          "order": 19,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s11-20-introduction-to-calculus-concepts",
+          "name": "Introduction to Calculus Concepts",
+          "order": 20,
+          "templateTarget": 22,
+          "difficultyBand": "Advanced"
+        }
+      ]
+    },
+    {
+      "number": 12,
+      "name": "Calculus 1",
+      "grade": "Grades 11–College",
+      "topics": [
+        {
+          "id": "s12-01-introduction-to-calculus",
+          "name": "Introduction to Calculus",
+          "order": 1,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-02-functions-and-their-graphs-review",
+          "name": "Functions and Their Graphs Review",
+          "order": 2,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-03-limits-and-limit-notation",
+          "name": "Limits and Limit Notation",
+          "order": 3,
+          "templateTarget": 26,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s12-04-evaluating-limits-graphically",
+          "name": "Evaluating Limits Graphically",
+          "order": 4,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-05-evaluating-limits-algebraically",
+          "name": "Evaluating Limits Algebraically",
+          "order": 5,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-06-one-sided-limits",
+          "name": "One-Sided Limits",
+          "order": 6,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-07-infinite-limits-and-vertical-asymptotes",
+          "name": "Infinite Limits and Vertical Asymptotes",
+          "order": 7,
+          "templateTarget": 26,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s12-08-limits-at-infinity-and-horizontal-asymptotes",
+          "name": "Limits at Infinity and Horizontal Asymptotes",
+          "order": 8,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-09-continuity-of-functions",
+          "name": "Continuity of Functions",
+          "order": 9,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-10-intermediate-value-theorem",
+          "name": "Intermediate Value Theorem",
+          "order": 10,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s12-11-introduction-to-derivatives",
+          "name": "Introduction to Derivatives",
+          "order": 11,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-12-derivatives-using-the-limit-definition",
+          "name": "Derivatives Using the Limit Definition",
+          "order": 12,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-13-basic-differentiation-rules",
+          "name": "Basic Differentiation Rules",
+          "order": 13,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-14-power-rule",
+          "name": "Power Rule",
+          "order": 14,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-15-product-rule",
+          "name": "Product Rule",
+          "order": 15,
+          "templateTarget": 26,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s12-16-quotient-rule",
+          "name": "Quotient Rule",
+          "order": 16,
+          "templateTarget": 25,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-17-chain-rule",
+          "name": "Chain Rule",
+          "order": 17,
+          "templateTarget": 24,
+          "difficultyBand": "Advanced"
+        },
+        {
+          "id": "s12-18-implicit-differentiation",
+          "name": "Implicit Differentiation",
+          "order": 18,
+          "templateTarget": 26,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s12-19-applications-of-derivatives-related-rates-optimization-motion",
+          "name": "Applications of Derivatives (Related Rates, Optimization, Motion)",
+          "order": 19,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s12-20-introduction-to-antiderivatives-and-basic-integration",
+          "name": "Introduction to Antiderivatives and Basic Integration",
+          "order": 20,
+          "templateTarget": 23,
+          "difficultyBand": "Advanced"
+        }
+      ]
+    },
+    {
+      "number": 13,
+      "name": "Calculus 2",
+      "grade": "College Level",
+      "topics": [
+        {
+          "id": "s13-01-review-of-antiderivatives-and-indefinite-integrals",
+          "name": "Review of Antiderivatives and Indefinite Integrals",
+          "order": 1,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-02-definite-integrals",
+          "name": "Definite Integrals",
+          "order": 2,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-03-fundamental-theorem-of-calculus",
+          "name": "Fundamental Theorem of Calculus",
+          "order": 3,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-04-substitution-method-u-substitution",
+          "name": "Substitution Method (U-Substitution)",
+          "order": 4,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-05-integration-by-parts",
+          "name": "Integration by Parts",
+          "order": 5,
+          "templateTarget": 26,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-06-trigonometric-integrals",
+          "name": "Trigonometric Integrals",
+          "order": 6,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-07-trigonometric-substitution",
+          "name": "Trigonometric Substitution",
+          "order": 7,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-08-partial-fraction-decomposition",
+          "name": "Partial Fraction Decomposition",
+          "order": 8,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-09-improper-integrals",
+          "name": "Improper Integrals",
+          "order": 9,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-10-numerical-integration-trapezoidal-and-simpson-s-rules",
+          "name": "Numerical Integration (Trapezoidal and Simpson's Rules)",
+          "order": 10,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-11-applications-of-integration-area-under-curves",
+          "name": "Applications of Integration (Area Under Curves)",
+          "order": 11,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-12-area-between-two-curves",
+          "name": "Area Between Two Curves",
+          "order": 12,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-13-volumes-of-solids-disk-and-washer-methods",
+          "name": "Volumes of Solids (Disk and Washer Methods)",
+          "order": 13,
+          "templateTarget": 26,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-14-volumes-of-solids-shell-method",
+          "name": "Volumes of Solids (Shell Method)",
+          "order": 14,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-15-arc-length",
+          "name": "Arc Length",
+          "order": 15,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-16-surface-area-of-revolution",
+          "name": "Surface Area of Revolution",
+          "order": 16,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-17-sequences-and-convergence",
+          "name": "Sequences and Convergence",
+          "order": 17,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-18-infinite-series-and-convergence-tests",
+          "name": "Infinite Series and Convergence Tests",
+          "order": 18,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-19-power-series-and-taylor-series",
+          "name": "Power Series and Taylor Series",
+          "order": 19,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s13-20-parametric-equations-and-polar-coordinates",
+          "name": "Parametric Equations and Polar Coordinates",
+          "order": 20,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        }
+      ]
+    },
+    {
+      "number": 14,
+      "name": "Calculus 3",
+      "grade": "College Level",
+      "topics": [
+        {
+          "id": "s14-01-vectors-in-two-and-three-dimensions",
+          "name": "Vectors in Two and Three Dimensions",
+          "order": 1,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-02-vector-operations-addition-subtraction-and-scalar-multiplication",
+          "name": "Vector Operations (Addition, Subtraction, and Scalar Multiplication)",
+          "order": 2,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-03-dot-product-and-angle-between-vectors",
+          "name": "Dot Product and Angle Between Vectors",
+          "order": 3,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-04-cross-product",
+          "name": "Cross Product",
+          "order": 4,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-05-lines-and-planes-in-three-dimensional-space",
+          "name": "Lines and Planes in Three-Dimensional Space",
+          "order": 5,
+          "templateTarget": 27,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-06-vector-valued-functions",
+          "name": "Vector-Valued Functions",
+          "order": 6,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-07-parametric-curves-in-space",
+          "name": "Parametric Curves in Space",
+          "order": 7,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-08-limits-and-continuity-of-multivariable-functions",
+          "name": "Limits and Continuity of Multivariable Functions",
+          "order": 8,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-09-partial-derivatives",
+          "name": "Partial Derivatives",
+          "order": 9,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-10-higher-order-partial-derivatives",
+          "name": "Higher-Order Partial Derivatives",
+          "order": 10,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-11-the-chain-rule-for-multivariable-functions",
+          "name": "The Chain Rule for Multivariable Functions",
+          "order": 11,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-12-directional-derivatives",
+          "name": "Directional Derivatives",
+          "order": 12,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-13-gradient-vectors",
+          "name": "Gradient Vectors",
+          "order": 13,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-14-tangent-planes-and-linear-approximation",
+          "name": "Tangent Planes and Linear Approximation",
+          "order": 14,
+          "templateTarget": 28,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-15-multivariable-optimization",
+          "name": "Multivariable Optimization",
+          "order": 15,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-16-double-integrals",
+          "name": "Double Integrals",
+          "order": 16,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-17-triple-integrals",
+          "name": "Triple Integrals",
+          "order": 17,
+          "templateTarget": 29,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-18-change-of-variables-polar-cylindrical-and-spherical-coordinates",
+          "name": "Change of Variables (Polar, Cylindrical, and Spherical Coordinates)",
+          "order": 18,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-19-vector-fields-line-integrals-and-surface-integrals",
+          "name": "Vector Fields, Line Integrals, and Surface Integrals",
+          "order": 19,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        },
+        {
+          "id": "s14-20-green-s-theorem-stokes-theorem-and-the-divergence-theorem",
+          "name": "Green's Theorem, Stokes' Theorem, and the Divergence Theorem",
+          "order": 20,
+          "templateTarget": 30,
+          "difficultyBand": "Highly advanced"
+        }
+      ]
+    }
+  ]
+}
