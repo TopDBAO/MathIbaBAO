@@ -1,12 +1,13 @@
 {
   "name": "MathIbaBAO — Mathematics Progression",
   "short_name": "MathIbaBAO",
-  "description": "Offline-first mathematics problem practice from foundational topics through Calculus III.",
-  "start_url": "./",
+  "description": "An adaptive, problem-first mathematics practice platform.",
+  "start_url": "./index.html",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#0b1015",
-  "theme_color": "#0b1015",
+  "background_color": "#0b1116",
+  "theme_color": "#0b1116",
+  "orientation": "any",
   "icons": [
     { "src": "./icon-192.png", "sizes": "192x192", "type": "image/png", "purpose": "any maskable" },
     { "src": "./icon-512.png", "sizes": "512x512", "type": "image/png", "purpose": "any maskable" }

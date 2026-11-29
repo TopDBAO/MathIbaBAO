@@ -117,25 +117,34 @@
       <section class="view" id="topics-view" aria-labelledby="topics-title">
         <div class="page-heading">
           <span class="eyebrow">Continuous topic practice</span>
-          <h1 id="topics-title">Choose a track.</h1>
-          <p>Work on one area as long as you need. Each track adjusts to your performance.</p>
+          <h1 id="topics-title">Choose a section.</h1>
+          <p>All 14 sections and 280 topics are available. Practice an entire section in order or open any individual topic for focused practice.</p>
         </div>
         <div class="topic-filters" id="topic-filters">
-          <button class="filter-pill selected" data-filter="all">All topics</button>
+          <button class="filter-pill selected" data-filter="all">All sections</button>
           <button class="filter-pill" data-filter="school">Grades 1–12</button>
           <button class="filter-pill" data-filter="advanced">Calculus I–III</button>
         </div>
+        <div class="sections-grid" id="sections-grid"></div>
+        <section class="section-detail panel" id="section-detail" hidden>
+          <div class="section-detail-heading">
+            <div><button class="text-button" id="back-to-sections">← All sections</button><h2 id="section-detail-title">Section 1</h2><p class="muted" id="section-detail-grade">20 topics</p><small class="section-detail-coverage" id="section-detail-coverage"></small></div>
+            <div class="section-practice-actions">
+              <button class="button button-primary" id="practice-whole-section" disabled>Practice section</button>
+            </div>
+          </div>
+          <div class="section-topic-list" id="section-topics-grid"></div>
+        </section>
         <article class="panel curriculum-pilot-card">
           <div class="curriculum-pilot-copy">
             <span class="eyebrow">Offline generator development</span>
-            <h2>Curriculum pilot · Counting and Number Recognition</h2>
-            <p class="muted" id="curriculum-coverage-label">15 distinct templates · first of 280 topics</p>
+            <h2>Complete curriculum · 280 mathematics topics</h2>
+            <p class="muted" id="curriculum-coverage-label">5,897 registered question-template entries · 280 topics</p>
             <div class="curriculum-coverage-track"><span id="curriculum-coverage-fill"></span></div>
-            <small id="curriculum-target-label">Building and validating topic packs one at a time.</small>
+            <small id="curriculum-target-label">Every catalog topic has an offline generator pack with randomized parameters and answer data.</small>
           </div>
-          <button class="button button-primary" id="start-curriculum-pilot">Try pilot topic →</button>
+          <button class="button button-primary" id="start-curriculum-pilot">Start with Counting and Number Recognition →</button>
         </article>
-        <div class="topics-grid" id="topics-grid"></div>
       </section>
 
 
@@ -319,6 +328,7 @@
   <script defer src="./curriculum-catalog.js"></script>
   <script defer src="./question-engine.js"></script>
   <script defer src="./visual-math.js"></script>
+  <script defer src="./progression-rules.js"></script>
   <script defer src="./app.js"></script>
   <script async src="https://cdn.jsdelivr.net/npm/mathjax@3/es5/tex-svg.js" onload="window.dispatchEvent(new Event('mathjax-ready'))"></script>
 </body>

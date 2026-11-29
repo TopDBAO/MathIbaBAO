@@ -1,72 +1,99 @@
-# MathIbaBAO
+# MathIbaBAO — Complete Curriculum Build
 
-MathIbaBAO is an offline-first mathematics problem-practice website. This release begins a structured rebuild of the problem-generation system using the user's 14-section, 280-topic mathematics catalog.
+MathIbaBAO is an offline-first mathematics practice website covering the user's 14-section, 280-topic catalog, from elementary mathematics through Calculus III.
 
-## What's new in this development milestone
+## Curriculum coverage
 
-- **Full curriculum manifest:** all 14 sections and 280 topics from the supplied master catalog are registered in `curriculum-catalog.json` and `curriculum-catalog.js`.
-- **Difficulty-based template targets:** every topic is assigned a planning target from 15 to 30 distinct question-generation templates. The current manifest plans 5,897 templates in total. These are targets, not claims that 5,897 templates are already implemented.
-- **Reusable offline engine:** `question-engine.js` registers topic-specific generator packs, randomizes problem parameters, avoids repeating a template until the current topic's template deck has been used, and structurally validates generated problems.
-- **Completed pilot pack:** Counting and Number Recognition has 15 distinct algorithmic template families, including object counting, numeral/word matching, predecessor/successor, skip counting, comparison, ordering, parity, equal groups, missing sequence values, halfway numbers, digit counting, and ordinal positions.
-- **Pilot practice entry:** the Topics page has a dedicated button to practice this first completed curriculum topic.
-- **Automated test:** `question-engine.test.js` generates 250 seeded instances from each of the 15 templates (3,750 generated cases) and checks output structure, choice correctness, finite numeric answers, catalog totals, and template-deck coverage.
-- **Offline app shell:** a service worker now caches the app, local question engine, and local visual-mathematics renderer. The generator and diagrams do not use AI, external APIs, or network requests.
-- **Visual mathematics update:** `visual-math.js` provides reusable SVG renderers for coordinate graphs (linear, quadratic, cubic, polynomial, trigonometric and other supported function families), geometry diagrams, number lines, bar charts, histograms, scatter plots, box plots, unit circles, simple 3D solids, and wireframe surfaces for multivariable functions. Existing geometry, coordinate, statistics, trigonometry, derivative, and integral problem families now use the shared renderer where applicable.
-- **Graph construction questions:** a line-plot task asks the user to place two points on a coordinate grid. The checker calculates the slope and intercept of the plotted line through a shared, unit-tested validator and compares them with the target line. Coordinate-pair answer checking is also supported for visual transformation and vertex questions.
-- **Graph/geometry visuals:** linear, quadratic, cubic, polynomial, trigonometric, exponential, logarithmic, square-root, reciprocal, and absolute-value function graphs; labeled geometry; number lines; bar charts; histograms; scatter plots; box plots; unit circles; static 3D solids; and wireframe multivariable surfaces are generated as SVG directly in the browser. The graph-construction answer area accepts taps/clicks to place coordinate points.
+- **14 sections** from the supplied catalog.
+- **280 individual topics**, with all 20 catalog topics present in each section.
+- Each topic is assigned a target of **15–30 registered generator-template entries**, based on its difficulty band.
+- The current catalog assigns **5,897 generator-template entries** across all 280 topics.
+- All 280 topic IDs have a corresponding offline generator pack. Every pack can be practiced independently; section practice cycles through that section's topics in catalog order.
 
-## Run locally
+### Important distinction about template counts
 
-1. Extract the project ZIP.
-2. Open the extracted folder in VS Code.
-3. Choose **Terminal → New Terminal**.
-4. Run:
+The 5,897 count is the number of registered template entries (IDs) across all topic packs. These are **not 5,897 entirely independent, hand-written algorithms**. The engine uses 14 reusable subject-area generator systems and topic-specific handlers. Each topic's entries select from those handlers, vary prompt structures where implemented, and randomize valid problem parameters. Some entries share the same underlying mathematical method or prompt pattern. This is an extensible algorithmic foundation, not a claim that every one of the 5,897 entries is a completely unique mathematical construction.
 
-```bash
-python -m http.server 8000
-```
+Similarly, the engine performs structural validation (question exists, answer exists, numeric answers are finite, multiple-choice options are unique and contain the correct answer). The automated tests exercise generated instances at scale, but they are not a formal proof that every possible randomized instance is mathematically error-free. Advanced symbolic answers and proof grading remain limited.
 
-5. Open `http://localhost:8000`.
-6. Open **Topics** and select **Try pilot topic** under the curriculum pilot card.
+## Practice modes
 
-## Test the generator pack
+- **Daily Mode:** 15 questions tied to one automatically selected topic. Daily completion does not block further topic practice.
+- **Unlimited Mode:** follows the 280 topics in strict catalog order. A topic advances after at least 12 first attempts and at least 80% first-attempt accuracy. Retries do not erase a first-attempt mistake. No unattempted topic is skipped.
+- **Section practice:** opens a selected section and cycles through all 20 topics in catalog order.
+- **Topic practice:** opens one selected topic only. It does not change Unlimited Mode's curriculum cursor.
+- **Retain:** practice weak or previously attempted topics separately from the main progression.
+- **Skips:** three per Manila calendar day.
+- **Puzzle challenges:** challenge-style problems are generated for selected topic families and mixed into practice occasionally.
 
-Node.js is required only to run the tests; the website itself does not need Node.js.
+## Question generation and offline behavior
+
+`question-engine.js` generates problem values in the browser. It does not call an AI service or an external question API. The topic data and generator code are included locally, so the question generator itself works offline after the app files are available.
+
+Rich LaTeX rendering uses MathJax from a CDN in this build. If MathJax has not loaded or is unavailable, the generator can still produce questions, but some math expressions may display as plain source text. This is a rendering limitation, not a dependency of the question-generation algorithms.
+
+## Visual mathematics
+
+`visual-math.js` supplies local SVG renderers for supported coordinate graphs and functions, geometry diagrams, number lines, charts, unit circles, and simple 3D/multivariable illustrations. Selected problem families use these renderers. Graph construction supports plotting two points and validating the resulting line's slope and intercept. The renderer is not yet applied to every relevant one of the 280 topics; several topics still present text/numeric problems without a diagram.
+
+## Run the website on Windows (without Python)
+
+The website does not require Python or Node.js to run.
+
+1. Extract this ZIP into a folder.
+2. Open the extracted folder in Visual Studio Code (**File → Open Folder**).
+3. Open Extensions with `Ctrl + Shift + X`.
+4. Search for **Live Server** by Ritwick Dey and install it.
+5. In the Explorer, right-click `index.html` and choose **Open with Live Server** (or click **Go Live** at the bottom-right).
+6. Open the local address shown by VS Code, usually `http://127.0.0.1:5500`.
+
+Keep VS Code and Live Server running while testing. The site can also be hosted on GitHub Pages; PWA/offline behavior requires HTTPS or localhost.
+
+## Run automated tests (optional)
+
+Node.js is required only for the test suite, not for using the website. From a terminal opened in this folder, run:
 
 ```bash
 node question-engine.test.js
+node progression-rules.test.js
 node --test visual-math.test.js
+node puzzle-generators.test.js
+node catalog-mapping.test.js
+node curriculum-completeness.test.js
 ```
 
-Expected summary includes 14 sections, 280 topics, 5,897 planned templates, 1 implemented topic pack, 15 implemented templates, and 3,750 generated test cases.
+The curriculum engine test generates 10 seeded instances from every registered template entry. With 5,897 entries, that is **58,970 generated instances** checked for required question/answer structure, topic identity, finite numeric answers, and valid multiple-choice options. Other suites test progression rules, visual renderer behavior, graph-line validation, catalog mapping, and 18 puzzle-family invariants (300 randomized cases per family).
 
-## Important coverage distinction
-
-Only **1 of 280 topic packs** is completed in this milestone. Its 15 templates are implemented and tested. The other 279 topics are registered in the catalog and assigned target counts, but their generators have not yet been built. The pre-existing MathIbaBAO question generators remain available for the earlier broad topic tracks.
-
-The visual test suite checks supported SVG families, graph coordinate mapping, graph-answer validation, invalid input handling, and SVG text escaping. It does not replace a live browser test or expert review of every generated mathematics problem. The 3D solids and multivariable surfaces are static SVG illustrations; the graph-answer task is the interactive visualization feature in this release.
-
-The visual renderer is used by selected problem families in the existing broad topic tracks. It has not yet been applied to all 280 curriculum topics, and their topic-specific generator packs are still pending. Further topics will need their own answer validators and topic-specific tests, especially geometry, proofs, probability, symbolic algebra, and calculus.
+These tests are useful regression checks, but they do not replace mathematical review of every possible random instance or full manual browser testing.
 
 ## Project files
 
-- `index.html` — app structure and curriculum pilot entry.
+- `index.html` — app structure.
 - `styles.css` — responsive interface.
-- `app.js` — existing app workflow, progression, answer checking, and sketchpad.
-- `curriculum-catalog.json` — readable master catalog with per-topic template targets.
-- `curriculum-catalog.js` — browser-loaded catalog data.
-- `question-engine.js` — offline generator engine and first completed topic pack.
-- `question-engine.test.js` — automated generator tests.
-- `visual-math.js` — offline SVG visualization library.
-- `visual-math.test.js` — visualization rendering, coordinate mapping, and graph-answer validation tests.
-- `sw.js` and `manifest.webmanifest` — PWA/offline app shell.
-- `icon.svg`, `icon-192.png`, `icon-512.png`, `apple-touch-icon.png` — app icons.
+- `app.js` — practice flow, progression, answer checking, sketchpad, and views.
+- `curriculum-catalog.json` — readable 280-topic catalog and template targets.
+- `curriculum-catalog.js` — browser-loaded catalog.
+- `FULL_CURRICULUM_STATUS.md` — section-by-section coverage and count interpretation.
+- `question-engine.js` — offline question generators and per-topic template entries.
+- `question-engine.test.js` — full-catalog generation test.
+- `progression-rules.js` / `progression-rules.test.js` — strict topic progression rules.
+- `visual-math.js` / `visual-math.test.js` — SVG visualization and graph-answer support.
+- `puzzle-generators.test.js` — challenge-family validation.
+- `catalog-mapping.test.js` — curriculum IDs and app mapping checks.
+- `curriculum-completeness.test.js` — all 280 topic packs, target counts, and section/topic practice route checks.
+- `sw.js` and `manifest.webmanifest` — service worker and installable app metadata.
 
-## Existing limitations (not solved by this milestone)
+## Known limitations
 
-- The answer field is still a lightweight Corca-inspired input and not a full symbolic mathematics editor.
-- The general answer checker is still limited for symbolic equivalence, proof grading, matrices, and general calculus.
-- The existing broad adaptive topic tracks have not yet been migrated to all 280 catalog topics.
-- Accounts and cross-device cloud synchronization still require a backend.
-- The sketchpad stores pages for the active problem and clears them when the problem ends, as specified.
-- MathJax is loaded from a CDN for rich LaTeX rendering. The question-generation engine works without MathJax; offline mathematical rendering depends on whether MathJax has previously been cached by the browser.
+- The 5,897 entries share reusable, subject-area generation code; not every entry is an independently authored algorithm.
+- Some topics have fewer genuinely distinct prompt structures than their registered entry count suggests. The count should be interpreted as topic-specific generator slots, not a guarantee of that many independent question forms.
+- Numeric and multiple-choice validation is strongest. Full symbolic equivalence, general equation solving, rigorous proof grading, and arbitrary matrix/calculus expression checking are not implemented.
+- Puzzle-style challenge generation is available for selected topics; not every topic has a bespoke puzzle family.
+- Visual diagrams are integrated into selected problem families, not all geometry/graph/statistics topics.
+- Account authentication and cross-device cloud synchronization require a backend and are not included.
+- The sketchpad is intended for the active problem and clears when the problem is submitted, per the requested behavior.
+- MathJax rendering is CDN-based; the question generator itself remains offline-capable, but rich LaTeX rendering may require internet access.
+
+## Build status
+
+The app has generator packs registered for **all 280 topics** and the section/topic practice paths use those packs. Automated structural generation tests pass across 58,970 randomized instances. The remaining work is deeper content specialization, unique question-form expansion, more semantic answer validators, broader visual integration, offline MathJax bundling, cloud accounts, and live end-to-end browser verification.
