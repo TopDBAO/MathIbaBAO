@@ -839,7 +839,15 @@ function getDailyTopic() {
 function beginDaily() {
   if (!state.placed) { beginPlacement(); showToast('Complete placement first. Daily Mode will use your assessed level.'); return; }
   ensureSkipDate();
-  if (state.daily.complete || state.daily.completed >= 15) { showToast('Today’s Daily Mode is complete. Use Continue practicing or Unlimited Mode.'); return; }
+  if (state.daily.complete) {
+  showToast('Today’s Daily Mode is already complete.');
+  return;
+}
+
+if (state.daily.completed >= 15) {
+  completeDailySession();
+  return;
+}
   if (!state.daily.topicId) state.daily.topicId = getDailyTopic().id;
   saveState();
   session = { mode: 'daily', topicId: state.daily.topicId, index: state.daily.completed, startLevel: topicLevel(getTopic(state.daily.topicId)) };
