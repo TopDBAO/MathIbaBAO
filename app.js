@@ -1091,10 +1091,9 @@ function recordFirstAttempt(isCorrect, answer) {
     currentHadWrong = true;
   }
   recordTopicResult(currentProblem.topicId, isCorrect);
-  if (session?.mode === 'daily') {
-    state.daily.completed = Math.min(15, state.daily.completed + 1);
-    if (isCorrect) state.daily.correct++;
-  }
+if (session?.mode === 'daily' && isCorrect) {
+  state.daily.correct++;
+}
   if (session?.mode === 'unlimited') {
     state.unlimited.currentAttempts++;
     if (isCorrect) state.unlimited.currentCorrect++;
