@@ -639,9 +639,18 @@ function updateUI() {
   $('#daily-progress-label').textContent = `${state.daily.completed} / 15 completed`;
   const suggestedTopic = state.daily.topicId ? getTopic(state.daily.topicId) : getDailyTopic();
   $('#daily-topic-label').textContent = suggestedTopic ? suggestedTopic.name : 'Daily topic';
-  $('#daily-complete-note').hidden = !state.daily.complete;
-  $('#start-daily').disabled = state.daily.complete;
-  $('#start-daily').textContent = state.daily.complete ? 'Daily session complete ✓' : (state.daily.completed ? 'Resume daily session →' : 'Start daily session →');
+$('#daily-complete-note').hidden = !state.daily.complete;
+$('#start-daily').disabled = state.daily.complete;
+
+if (state.daily.complete) {
+  $('#start-daily').textContent = 'Daily session complete ✓';
+} else if (state.daily.completed >= 15) {
+  $('#start-daily').textContent = 'Finish daily session →';
+} else if (state.daily.completed > 0) {
+  $('#start-daily').textContent = 'Resume daily session →';
+} else {
+  $('#start-daily').textContent = 'Start daily session →';
+}
   $('#daily-review').hidden = !state.daily.complete;
   $('#daily-review').textContent = state.daily.complete ? `Practice ${suggestedTopic.name} again →` : 'Continue practicing today’s topic →';
   const currentUnlimitedTopic = TOPICS[Math.min(state.unlimited.topicIndex, TOPICS.length - 1)];
