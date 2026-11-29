@@ -5,27 +5,36 @@ const MAX_HISTORY = 30;
 const $ = (selector, root = document) => root.querySelector(selector);
 const $$ = (selector, root = document) => [...root.querySelectorAll(selector)];
 
-const TOPICS = [
-  { id: 'numbers', name: 'Numbers & operations', grade: 'Grades 1–6', range: [1, 6], group: 'school', icon: '＋', description: 'Whole numbers, arithmetic, order of operations and number sense.' },
-  { id: 'fractions', name: 'Fractions & decimals', grade: 'Grades 3–8', range: [3, 8], group: 'school', icon: '½', description: 'Fractions, decimals, percentages and equivalent values.' },
-  { id: 'geometry', name: 'Geometry', grade: 'Grades 3–10', range: [3, 10], group: 'school', icon: '△', description: 'Perimeter, area, angles, triangles and geometric relationships.' },
-  { id: 'ratios', name: 'Ratios & proportions', grade: 'Grades 5–9', range: [5, 9], group: 'school', icon: '∶', description: 'Rates, ratios, proportions, scale and percent relationships.' },
-  { id: 'prealgebra', name: 'Pre-algebra', grade: 'Grades 6–8', range: [6, 8], group: 'school', icon: '□', description: 'Integers, variables, exponents and expressions.' },
-  { id: 'algebra', name: 'Algebra', grade: 'Grades 7–12', range: [7, 12], group: 'school', icon: 'x²', description: 'Equations, functions, expressions and quadratic relationships.' },
-  { id: 'statistics', name: 'Statistics', grade: 'Grades 6–12', range: [6, 12], group: 'school', icon: '▥', description: 'Mean, median, spread and data interpretation.' },
-  { id: 'probability', name: 'Probability', grade: 'Grades 7–12', range: [7, 12], group: 'school', icon: '◌', description: 'Chance, outcomes, counting and probability.' },
-  { id: 'coordinate', name: 'Coordinate geometry', grade: 'Grades 8–12', range: [8, 12], group: 'school', icon: '⌖', description: 'The coordinate plane, distance, midpoint and slope.' },
-  { id: 'trigonometry', name: 'Trigonometry', grade: 'Grades 9–12', range: [9, 12], group: 'school', icon: 'θ', description: 'Sine, cosine, tangent, angles and identities.' },
-  { id: 'precalculus', name: 'Precalculus', grade: 'Grades 11–12', range: [11, 12], group: 'school', icon: 'f(x)', description: 'Functions, sequences, transformations and limits foundations.' },
-  { id: 'limits', name: 'Limits', grade: 'Calculus I', range: [13, 13], group: 'advanced', icon: 'lim', description: 'Limits, continuity and evaluating functions near a point.' },
-  { id: 'derivatives', name: 'Derivatives', grade: 'Calculus I', range: [13, 13], group: 'advanced', icon: 'd/dx', description: 'Differentiation, rates of change and tangent slopes.' },
-  { id: 'integrals', name: 'Integrals', grade: 'Calculus I–II', range: [13, 14], group: 'advanced', icon: '∫', description: 'Antiderivatives and definite integrals.' },
-  { id: 'series', name: 'Sequences & series', grade: 'Calculus II', range: [14, 14], group: 'advanced', icon: 'Σ', description: 'Sequences, arithmetic series and summation.' },
-  { id: 'vectors', name: 'Vectors & 3D', grade: 'Calculus III', range: [15, 15], group: 'advanced', icon: '→', description: 'Vectors, components, dot products and 3D geometry.' },
-  { id: 'multivariable', name: 'Partial derivatives', grade: 'Calculus III', range: [15, 15], group: 'advanced', icon: '∂', description: 'Multivariable functions and partial derivatives.' },
-  { id: 'multiple-integrals', name: 'Multiple integrals', grade: 'Calculus III', range: [15, 15], group: 'advanced', icon: '∬', description: 'Double integrals over simple rectangular regions.' },
-  { id: 'vector-calculus', name: 'Vector calculus', grade: 'Calculus III', range: [15, 15], group: 'advanced', icon: '∇', description: 'Vector fields, divergence and related operations.' }
-];
+const SECTION_ICONS = ['＋','½','△','∶','□','x²','▥','◌','⌖','θ','f(x)','lim','∫','∇'];
+function sectionLevelRange(section) {
+  if (section.number === 12) return [13, 13];
+  if (section.number === 13) return [14, 14];
+  if (section.number === 14) return [15, 15];
+  const nums = String(section.grade || '').match(/\d+/g);
+  if (String(section.grade).includes('College Level')) return [14, 15];
+  if (nums?.length >= 2) return [Number(nums[0]), Number(nums[1])];
+  if (nums?.length === 1) return [Number(nums[0]), Number(nums[0])];
+  return [1, 12];
+}
+const CURRICULUM_SECTIONS = (window.MATHIBABAO_CURRICULUM?.sections || []).map(section => ({
+  ...section,
+  id: `section-${String(section.number).padStart(2, '0')}`,
+  icon: SECTION_ICONS[section.number - 1] || '∑',
+  range: sectionLevelRange(section),
+  group: section.number <= 11 ? 'school' : 'advanced'
+}));
+const TOPICS = CURRICULUM_SECTIONS.flatMap(section => section.topics.map(topic => ({
+  ...topic,
+  sectionNumber: section.number,
+  sectionId: section.id,
+  sectionName: section.name,
+  grade: section.grade,
+  range: section.range,
+  group: section.group,
+  icon: section.icon,
+  description: `${section.name} · ${topic.difficultyBand || 'Mathematics topic'}`
+})));
+const CURRICULUM_VERSION = 3;
 
 const GENERATORS = [
   { id: 'prime-choice', min: 3, max: 7, topics: ['numbers'], make: () => {
@@ -103,54 +112,60 @@ const GENERATORS = [
   }},
   { id: 'rectangle', min: 3, max: 9, topics: ['geometry'], make: () => {
     const a = ri(3, 18), b = ri(2, 15);
-    const visualSpec = { type: 'geometry', caption: 'Rectangle · dimensions are labeled', shapes: [{ type: 'rect', x: 88, y: 55, width: 244, height: 150, labels: [{ x: 210, y: 43, text: `${a} units` }, { x: 345, y: 135, text: `${b} units`, anchor: 'start' }] }] };
-    return { ...p(`A rectangle has a length of ${a} units and a width of ${b} units. What is its area?`, a * b, 'Geometry', 'rectangle', 'Give your answer in square units.'), visualSpec };
+    const visual = `<svg viewBox="0 0 340 190" role="img" aria-label="Rectangle with labeled length and width"><rect x="80" y="35" width="180" height="100" rx="3" class="diagram-shape"/><text x="170" y="27" class="diagram-label" text-anchor="middle">${a} units</text><text x="272" y="89" class="diagram-label">${b} units</text></svg>`;
+    return { ...p(`A rectangle has a length of ${a} units and a width of ${b} units. What is its area?`, a * b, 'Geometry', 'rectangle', 'Give your answer in square units.'), visual };
   }},
   { id: 'triangle-area', min: 4, max: 10, topics: ['geometry'], make: () => {
     const base = ri(4, 16), height = ri(3, 12);
-    const visualSpec = { type: 'geometry', caption: 'Triangle · perpendicular height shown with a dashed altitude', shapes: [{ type: 'polygon', points: [[70,215],[350,215],[210,65]] }, { type: 'line', x1: 210, y1: 65, x2: 210, y2: 215, labels: [{ x: 225, y: 145, text: `h = ${height}`, anchor: 'start' }] }, { type: 'line', x1: 70, y1: 226, x2: 350, y2: 226, labels: [{ x: 210, y: 246, text: `base = ${base}` }] }] };
-    return { ...p(`Find the area of a triangle with base ${base} units and perpendicular height ${height} units.`, base * height / 2, 'Triangle geometry', 'triangle-area', 'Give your answer in square units.'), visualSpec };
+    const visual = `<svg viewBox="0 0 340 210" role="img" aria-label="Triangle showing base and perpendicular height"><path d="M65 165 L280 165 L205 45 Z" class="diagram-shape"/><path d="M205 45 L205 165 L215 165" class="diagram-guide"/><text x="170" y="188" class="diagram-label" text-anchor="middle">Base = ${base}</text><text x="218" y="108" class="diagram-label">h = ${height}</text></svg>`;
+    return { ...p(`Find the area of a triangle with base ${base} units and perpendicular height ${height} units.`, base * height / 2, 'Triangle geometry', 'triangle-area', 'Give your answer in square units.'), visual };
   }},
   { id: 'circle-area', min: 6, max: 10, topics: ['geometry'], make: () => {
     const r = ri(2, 9);
-    const visualSpec = { type: 'geometry', caption: 'Circle · radius from the center to the circumference', shapes: [{ type: 'circle', cx: 210, cy: 145, r: 92, radiusLine: { x1: 210, y1: 145, x2: 302, y2: 145, label: `r = ${r}`, labelX: 258, labelY: 132 } }] };
-    return { ...p(`A circle has radius ${r} units. Find its exact area in terms of π.`, r * r * Math.PI, 'Circle geometry', 'circle-area', 'Enter your answer using π.'), visualSpec, answerMode: 'pi-coefficient', answerCoefficient: r * r };
+    const visual = `<svg viewBox="0 0 300 190" role="img" aria-label="Circle with radius marked"><circle cx="145" cy="95" r="66" class="diagram-shape"/><line x1="145" y1="95" x2="211" y2="95" class="diagram-guide"/><circle cx="145" cy="95" r="3" fill="currentColor"/><text x="177" y="84" class="diagram-label">r = ${r}</text></svg>`;
+    return { ...p(`A circle has radius ${r} units. Find its exact area in terms of π.`, r * r * Math.PI, 'Circle geometry', 'circle-area', 'Enter your answer using π.'), visual, answerMode: 'pi-coefficient', answerCoefficient: r * r };
   }},
   { id: 'triangle-angle', min: 5, max: 10, topics: ['geometry'], make: () => {
     const a = ri(25, 85), b = ri(25, 90 - a), c = 180 - a - b;
-    const visualSpec = { type: 'geometry', caption: 'Triangle · the three interior angles add to 180°', shapes: [{ type: 'polygon', points: [[74,218],[346,218],[165,55]], labels: [{ x: 96, y: 198, text: `${a}°`, anchor: 'start' }, { x: 322, y: 198, text: `${b}°`, anchor: 'end' }, { x: 168, y: 88, text: '?' }] }] };
-    return { ...p(`The two labeled interior angles of a triangle are ${a}° and ${b}°. Find the third interior angle.`, c, 'Angles', 'triangle-angle'), visualSpec };
+    const visual = `<svg viewBox="0 0 330 190" role="img" aria-label="Triangle with two angles labeled and one unknown"><path d="M65 155 L270 155 L130 35 Z" class="diagram-shape"/><text x="79" y="142" class="diagram-label">${a}°</text><text x="246" y="142" class="diagram-label">${b}°</text><text x="133" y="62" class="diagram-label">? </text></svg>`;
+    return { ...p(`The two labeled interior angles of a triangle are ${a}° and ${b}°. Find the third interior angle.`, c, 'Angles', 'triangle-angle'), visual };
   }},
   { id: 'plot-point', min: 8, max: 12, topics: ['coordinate'], make: () => {
     const x = ri(-8, 8), y = ri(-8, 8);
-    return { ...p(`Plot the point P(${x}, ${y}) on the coordinate plane below.`, `${x},${y}`, 'Coordinate geometry', 'plot-point'), plotTask: { x, y } };
+    const visual = `<div class="diagram-caption">Coordinate plane · use the second grid to plot the point</div>`;
+    return { ...p(`Plot the point P(${x}, ${y}) on the coordinate plane below.`, `${x},${y}`, 'Coordinate geometry', 'plot-point'), visual, plotTask: { x, y } };
   }},
   { id: 'line-graph-value', min: 8, max: 12, topics: ['coordinate', 'algebra'], make: () => {
     const m = choice([-3, -2, -1, 1, 2, 3]), b = ri(-5, 5), x = ri(-4, 4), y = m * x + b;
-    const visualSpec = { type: 'graph', caption: 'Linear function · read the value from the graph', xMin: -5, xMax: 5, yMin: -10, yMax: 10, xStep: 1, yStep: 2, functions: [{ kind: 'line', a: m, b, label: `y = ${m}x ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}` }] };
-    return { ...p(`The graph represents a line with equation y = ${m}x ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}. Find y when x = ${x}.`, y, 'Linear functions', 'line-graph-value'), visualSpec };
+    const pts = [];
+    for (let gx=-5; gx<=5; gx++) { const gy=m*gx+b; if (gy>=-10 && gy<=10) pts.push([gx,gy]); }
+    const poly = pts.map(([gx,gy]) => `${180 + gx*15.6},${140-gy*11.6}`).join(' ');
+    const visual = `<svg viewBox="0 0 360 280" role="img" aria-label="Graph of a linear function"><g>${Array.from({length:21},(_,i)=>`<line x1="${24+i*15.6}" y1="24" x2="${24+i*15.6}" y2="256" class="graph-gridline"/><line x1="24" y1="${24+i*11.6}" x2="336" y2="${24+i*11.6}" class="graph-gridline"/>`).join('')}</g><line x1="24" y1="140" x2="336" y2="140" class="graph-axis"/><line x1="180" y1="24" x2="180" y2="256" class="graph-axis"/><polyline points="${poly}" class="graph-function-line"/></svg>`;
+    return { ...p(`The graph represents a line with equation y = ${m}x ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}. Find y when x = ${x}.`, y, 'Linear functions', 'line-graph-value'), visual };
   }},
   { id: 'statistics-chart', min: 6, max: 12, topics: ['statistics'], make: () => {
     const values = Array.from({length:5},()=>ri(2,14));
     const avg = values.reduce((a,b)=>a+b,0)/values.length;
-    const visualSpec = { type: 'bar-chart', caption: 'Bar chart · compare the five values', values, labels: ['1','2','3','4','5'] };
-    return { ...p(`Find the mean of the five values shown in the bar chart.`, avg, 'Statistics', 'statistics-chart', `Read values 1 through 5 from the bar chart: ${values.join(', ')}.`), visualSpec };
+    const bars = values.map((v,i)=>`<rect x="${48+i*53}" y="${155-v*8}" width="28" height="${v*8}" rx="4" class="chart-bar"/><text x="${62+i*53}" y="174" class="diagram-label" text-anchor="middle">${i+1}</text>`).join('');
+    const visual = `<svg viewBox="0 0 340 190" role="img" aria-label="Bar chart of five data values"><line x1="30" y1="155" x2="310" y2="155" class="graph-axis"/>${bars}</svg>`;
+    return { ...p(`Find the mean of the five values shown in the bar chart.`, avg, 'Statistics', 'statistics-chart', `Read values 1 through 5 from the bar chart: ${values.join(', ')}.`), visual };
   }},
   { id: 'distance', min: 8, max: 12, topics: ['coordinate', 'geometry'], make: () => {
     const x1 = ri(-5, 5), y1 = ri(-5, 5), dx = ri(1, 6), dy = ri(1, 6);
     const x2 = x1 + choice([-1, 1]) * dx, y2 = y1 + choice([-1, 1]) * dy;
-    const visualSpec = { type: 'graph', caption: 'Coordinate plane · segment AB', xMin: -10, xMax: 10, yMin: -10, yMax: 10, functions: [], points: [{ x: x1, y: y1, label: 'A' }, { x: x2, y: y2, label: 'B' }], segments: [{ points: [[x1,y1],[x2,y2]] }] };
-    return { ...p(`Find the distance between A(${x1}, ${y1}) and B(${x2}, ${y2}).`, Math.sqrt(dx * dx + dy * dy), 'Coordinate geometry', 'distance', 'Enter an exact radical or a decimal.'), visualSpec };
+    return p(`Find the distance between A(${x1}, ${y1}) and B(${x2}, ${y2}).`, Math.sqrt(dx * dx + dy * dy), 'Coordinate geometry', 'distance', 'Enter an exact radical or a decimal.');
   }},
   { id: 'graph-read', min: 8, max: 12, topics: ['coordinate'], make: () => {
     const x = ri(-5, 5) || 3, y = ri(-5, 5) || -2;
-    const visualSpec = { type: 'graph', caption: 'Read the coordinates of the plotted point P', xMin: -6, xMax: 6, yMin: -6, yMax: 6, xStep: 1, yStep: 1, points: [{ x, y, label: 'P' }] };
-    return { ...p('On the coordinate plane, what is the y-coordinate of point P?', y, 'Graph interpretation', 'graph-read', 'Read the vertical coordinate of the marked point.'), visualSpec };
+    const px = 160 + x * 21, py = 130 - y * 21;
+    let grid = '';
+    for (let i = 1; i < 13; i++) { const v = i * 21; grid += `<line x1="${v}" y1="0" x2="${v}" y2="260" stroke="#344650" stroke-width="1"/><line x1="0" y1="${v}" x2="320" y2="${v}" stroke="#344650" stroke-width="1"/>`; }
+    const visual = `<svg viewBox="0 0 320 260" role="img" aria-label="Coordinate plane with point P"><rect width="320" height="260" fill="#101920"/>${grid}<line x1="0" y1="130" x2="320" y2="130" stroke="#9aabb5" stroke-width="2"/><line x1="160" y1="0" x2="160" y2="260" stroke="#9aabb5" stroke-width="2"/><path d="M313 124 L320 130 L313 136 M154 7 L160 0 L166 7" fill="none" stroke="#9aabb5" stroke-width="2"/><circle cx="${px}" cy="${py}" r="5.5" fill="#55d6a3"/><text x="${px + 9}" y="${py - 9}" fill="#55d6a3" font-size="13" font-weight="700">P</text><text x="306" y="147" fill="#a6b5bd" font-size="11">x</text><text x="171" y="14" fill="#a6b5bd" font-size="11">y</text></svg>`;
+    return { ...p('On the coordinate plane, what is the y-coordinate of point P?', y, 'Graph interpretation', 'graph-read', 'Read the vertical coordinate of the marked point.'), visual };
   }},
   { id: 'slope', min: 8, max: 12, topics: ['coordinate', 'algebra'], make: () => {
     const x1 = ri(-6, 5), y1 = ri(-6, 5), dx = ri(1, 7), dy = ri(-7, 7) || 2;
-    const visualSpec = { type: 'graph', caption: 'The line passes through the two marked points', xMin: -10, xMax: 10, yMin: -10, yMax: 10, points: [{ x: x1, y: y1, label: 'A' }, { x: x1 + dx, y: y1 + dy, label: 'B' }], segments: [{ points: [[x1,y1],[x1+dx,y1+dy]] }] };
-    return { ...p(`Find the slope of the line through (${x1}, ${y1}) and (${x1 + dx}, ${y1 + dy}).`, dy / dx, 'Coordinate geometry', 'slope', 'Enter the slope as a fraction or decimal.'), visualSpec };
+    return p(`Find the slope of the line through (${x1}, ${y1}) and (${x1 + dx}, ${y1 + dy}).`, dy / dx, 'Coordinate geometry', 'slope', 'Enter the slope as a fraction or decimal.');
   }},
   { id: 'mean', min: 6, max: 12, topics: ['statistics'], make: () => {
     const values = Array.from({ length: 4 }, () => ri(2, 20));
@@ -163,92 +178,16 @@ const GENERATORS = [
   { id: 'trig', min: 9, max: 12, topics: ['trigonometry'], make: () => {
     const angle = choice([30, 45, 60]);
     const values = { 30: 0.5, 45: Math.SQRT1_2, 60: Math.sqrt(3) / 2 };
-    const visualSpec = { type: 'unit-circle', angleDeg: angle, caption: `Unit circle · ${angle}°` };
-    return { ...p(`Evaluate the sine of ${angle}°.`, values[angle], 'Trigonometry', 'trig', 'Enter an exact value or decimal.'), visualSpec };
-  }},
-  { id: 'rectangle-perimeter', min: 3, max: 8, topics: ['geometry'], make: () => {
-    const length = ri(4, 18), width = ri(2, 12);
-    const visualSpec = { type: 'geometry', caption: 'A rectangle · perimeter is the total distance around the boundary', shapes: [{ type: 'rect', x: 88, y: 58, width: 244, height: 150, labels: [{ x: 210, y: 45, text: `${length} cm` }, { x: 345, y: 137, text: `${width} cm`, anchor: 'start' }] }] };
-    return { ...p(`A rectangle is ${length} cm long and ${width} cm wide. Find its perimeter.`, 2 * (length + width), 'Geometry · perimeter', 'rectangle-perimeter', 'Give your answer in centimeters.'), visualSpec };
-  }},
-  { id: 'circle-circumference', min: 6, max: 10, topics: ['geometry'], make: () => {
-    const r = ri(2, 12);
-    const visualSpec = { type: 'geometry', caption: 'Circle · the marked segment is the radius', shapes: [{ type: 'circle', cx: 210, cy: 145, r: 92, radiusLine: { x1: 210, y1: 145, x2: 302, y2: 145, label: `r = ${r} cm`, labelX: 255, labelY: 132 } }] };
-    return { ...p(`Find the exact circumference of a circle with radius ${r} cm.`, 2 * r * Math.PI, 'Geometry · circles', 'circle-circumference', 'Enter an expression in terms of π or a decimal approximation.'), visualSpec, answerMode: 'pi-coefficient', answerCoefficient: 2 * r };
-  }},
-  { id: 'polygon-interior-angle', min: 8, max: 12, topics: ['geometry'], make: () => {
-    const sides = choice([5,6,7,8,9,10,12]), angle = (sides - 2) * 180 / sides;
-    const points = Array.from({length:sides},(_,i)=>[210+112*Math.cos(-Math.PI/2+i*2*Math.PI/sides),140+112*Math.sin(-Math.PI/2+i*2*Math.PI/sides)]);
-    const visualSpec = { type: 'geometry', caption: `Regular ${sides}-sided polygon · all sides and interior angles are equal`, shapes: [{ type: 'polygon', points, labels: [{ x: 210, y: 146, text: `${sides} sides` }] }] };
-    return { ...p(`Find the measure of each interior angle of a regular ${sides}-sided polygon.`, angle, 'Geometry · polygons', 'polygon-interior-angle', 'Give your answer in degrees.'), visualSpec };
-  }},
-  { id: 'right-triangle-hypotenuse', min: 7, max: 10, topics: ['geometry'], make: () => {
-    const a = choice([3,4,5,6,8,9,12]), b = choice([4,5,8,9,12]), hyp = Math.sqrt(a*a+b*b);
-    const scale = 220 / Math.max(a,b), basePx = a * scale, heightPx = b * scale, left = 92, bottom = 218, right = left + basePx, top = bottom - heightPx;
-    const visualSpec = { type: 'geometry', caption: 'Right triangle · the small square marks the 90° angle', shapes: [{ type: 'polygon', points: [[left,bottom],[right,bottom],[right,top]], labels: [{ x: (left+right)/2, y: bottom+22, text: `${a} units` }, { x: right+12, y: (top+bottom)/2, text: `${b} units`, anchor: 'start' }, { x: (left+right)/2-8, y: (top+bottom)/2-8, text: 'c = ?' }] }, { type: 'polyline', points: [[right-16,bottom],[right-16,bottom-16],[right,bottom-16]] }] };
-    return { ...p(`A right triangle has legs ${a} and ${b} units. Find the hypotenuse.`, hyp, 'Geometry · Pythagorean theorem', 'right-triangle-hypotenuse', 'Enter an exact radical or a decimal.'), visualSpec };
-  }},
-  { id: 'graph-line-plot', min: 8, max: 12, topics: ['coordinate'], make: () => {
-    const m = choice([-2,-1,1,2]), b = ri(-2,2);
-    return { ...p(`Plot two points that lie on the line y = ${m}x ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}, then submit the graph.`, `${m},${b}`, 'Coordinate geometry · graph construction', 'graph-line-plot', 'Choose two distinct integer-coordinate points on the line.'), graphTask: { kind: 'line', m, b, xMin: -5, xMax: 5, yMin: -10, yMax: 10, requiredPoints: 2 } };
-  }},
-  { id: 'quadratic-vertex-read', min: 10, max: 12, topics: ['coordinate','algebra','precalculus'], make: () => {
-    const a = choice([-2,-1,1,2]), h = ri(-3,3), k = ri(-4,4);
-    const visualSpec = { type: 'graph', caption: 'Quadratic function · identify the vertex', xMin: -5, xMax: 5, yMin: -10, yMax: 10, xStep: 1, yStep: 2, functions: [{ kind: 'quadratic', a, b: -2*a*h, c: a*h*h+k, label: 'parabola' }], points: [{ x: h, y: k, label: 'Vertex' }] };
-    return { ...p(`What is the vertex of y = ${a}(x ${h < 0 ? '+ ' + Math.abs(h) : '− ' + h})² ${k < 0 ? '− ' + Math.abs(k) : '+ ' + k}?`, `${h},${k}`, 'Graph interpretation · quadratics', 'quadratic-vertex-read', 'Enter the coordinates as x,y.'), visualSpec, answerMode: 'coordinate-pair' };
-  }},
-  { id: 'unit-circle-coordinate', min: 9, max: 12, topics: ['trigonometry'], make: () => {
-    const angle = choice([0,30,45,60,90,120,135,150,180,210,225,240,270,300,315,330]);
-    const rad = angle*Math.PI/180, exactX = Math.cos(rad), exactY = Math.sin(rad);
-    const visualSpec = { type: 'unit-circle', angleDeg: angle, caption: 'Unit circle · read the horizontal and vertical coordinates' };
-    return { ...p(`On the unit circle, what is the y-coordinate of the point at ${angle}°?`, exactY, 'Trigonometry · unit circle', 'unit-circle-coordinate', 'Enter an exact value or decimal.'), visualSpec };
-  }},
-  { id: 'histogram-total-frequency', min: 7, max: 12, topics: ['statistics'], make: () => {
-    const values = Array.from({length:7},()=>ri(1,12));
-    const counts = Array.from({length:6},(_,i)=>values.filter(v=>v>=i*2+1&&v<=i*2+2).length);
-    const visualSpec = { type: 'histogram', caption: 'Histogram · each bar represents one two-value interval', frequencies: counts, labels: ['1–2','3–4','5–6','7–8','9–10','11–12'] };
-    return { ...p('How many data values are represented altogether in the histogram?', values.length, 'Statistics · frequency distributions', 'histogram-total-frequency', 'Add the frequencies of all the intervals.'), visualSpec };
-  }},
-  { id: 'supplementary-angle-diagram', min: 5, max: 9, topics: ['geometry'], make: () => {
-    const a = ri(25,155), b = 180-a;
-    const visualSpec = { type: 'geometry', caption: 'Adjacent angles on a straight line are supplementary', shapes: [{ type: 'line', x1: 48, y1: 165, x2: 372, y2: 165 }, { type: 'line', x1: 210, y1: 165, x2: 110, y2: 48, labels: [{ x: 123, y: 132, text: `${a}°` }] }, { type: 'line', x1: 210, y1: 165, x2: 304, y2: 48, labels: [{ x: 288, y: 132, text: '?' }] }], angles: [{ cx: 210, cy: 165, r: 35, startDeg: 180, endDeg: 130 }, { cx: 210, cy: 165, r: 35, startDeg: 50, endDeg: 0 }] };
-    return { ...p(`Two adjacent angles form a straight line. One angle is ${a}°. Find the other angle.`, b, 'Geometry · angle relationships', 'supplementary-angle-diagram'), visualSpec };
-  }},
-  { id: 'reflection-coordinate-grid', min: 8, max: 10, topics: ['geometry','coordinate'], make: () => {
-    const x = ri(1,4), y = ri(1,4), x2 = x, y2 = -y;
-    const visualSpec = { type: 'graph', caption: 'A point and its reflection across the x-axis', xMin: -5, xMax: 5, yMin: -5, yMax: 5, xStep: 1, yStep: 1, points: [{x,y,label:'A'},{x:x2,y:y2,label:"A′"}], segments: [{points:[[x,y],[x2,y2]]}] };
-    return { ...p(`Point A(${x}, ${y}) is reflected across the x-axis. What are the coordinates of A′?`, `${x2},${y2}`, 'Geometry · transformations', 'reflection-coordinate-grid', 'A reflection across the x-axis changes the sign of the y-coordinate.'), visualSpec, answerMode: 'coordinate-pair' };
-  }},
-  { id: 'number-line-inequality', min: 6, max: 10, topics: ['prealgebra','algebra'], make: () => {
-    const boundary = ri(-5,5), greater = Math.random() < .5, answer = greater ? `x > ${boundary}` : `x < ${boundary}`;
-    const visualSpec = { type: 'number-line', caption: 'Number line · an open circle excludes the boundary; the arrow continues indefinitely', min: -8, max: 8, step: 1, intervals: [{ from: greater ? boundary : -8, to: greater ? 8 : boundary, openStart: greater, openEnd: !greater, leftRay: !greater, rightRay: greater }] };
-    return { ...p('Which inequality is represented by the number line?', answer, 'Algebra · inequalities', 'number-line-inequality'), visualSpec, options: [answer, greater ? `x ≥ ${boundary}` : `x ≤ ${boundary}`, greater ? `x < ${boundary}` : `x > ${boundary}`, `x = ${boundary}`] };
-  }},
-  { id: 'box-plot-iqr', min: 8, max: 12, topics: ['statistics'], make: () => {
-    const min=ri(0,4), q1=min+ri(1,4), median=q1+ri(1,4), q3=median+ri(1,4), max=q3+ri(1,5), iqr=q3-q1;
-    const visualSpec = { type: 'box-plot', caption: 'Box-and-whisker plot · use the first and third quartiles', min, max, fiveNumberSummary: { min, q1, median, q3, max } };
-    return { ...p('Find the interquartile range (IQR) represented by the box plot.', iqr, 'Statistics · quartiles', 'box-plot-iqr', 'IQR = Q3 − Q1.'), visualSpec };
-  }},
-  { id: 'scatter-correlation', min: 8, max: 12, topics: ['statistics'], make: () => {
-    const positive = Math.random() < .5, trend = choice([1,1.5,2]), points = Array.from({length:8},(_,i)=>({x:i-3.5,y:(positive?trend:-trend)*(i-3.5)+ri(-1,1)}));
-    const answer = positive ? 'positive' : 'negative';
-    const visualSpec = { type: 'scatter', caption: 'Scatter plot · describe the overall direction of association', xMin: -5, xMax: 5, yMin: -8, yMax: 8, xStep: 1, yStep: 2, points };
-    return { ...p('What is the direction of the overall association in the scatter plot?', answer, 'Statistics · scatter plots', 'scatter-correlation'), visualSpec, options: ['positive','negative','no clear association'] };
-  }},
-  { id: 'solid-prism-volume', min: 8, max: 12, topics: ['geometry'], make: () => {
-    const l=ri(3,12), w=ri(2,9), h=ri(2,8);
-    const visualSpec = { type: 'solid', kind: 'cuboid', caption: 'Rectangular prism · dimensions are shown beside the solid', labels: [{ x: 210, y: 265, text: `length = ${l}` }, { x: 324, y: 175, text: `width = ${w}`, anchor: 'start' }, { x: 84, y: 150, text: `height = ${h}`, anchor: 'end' }] };
-    return { ...p(`Find the volume of a rectangular prism with length ${l}, width ${w}, and height ${h}.`, l*w*h, 'Geometry · 3D solids', 'solid-prism-volume', 'Give your answer in cubic units.'), visualSpec };
+    const visual = `<svg viewBox="0 0 320 190" role="img" aria-label="Right triangle with a marked angle"><path d="M65 150 L260 150 L260 35 Z" class="diagram-shape"/><path d="M244 150 L244 134 L260 134" class="diagram-guide"/><path d="M102 150 A37 37 0 0 0 94 128" class="diagram-guide"/><text x="103" y="140" class="diagram-label">${angle}°</text><text x="173" y="171" class="diagram-label">Adjacent</text><text x="272" y="93" class="diagram-label">Opposite</text></svg>`;
+    return { ...p(`Evaluate \sin(${angle}°).`, values[angle], 'Trigonometry', 'trig', 'Enter an exact value or decimal.'), visual };
   }},
   { id: 'quadratic-discriminant', min: 10, max: 12, topics: ['algebra'], make: () => {
     const a = choice([1, 1, 2, 3]), b = ri(-7, 7), c = ri(-6, 6);
-    const visualSpec = { type: 'graph', caption: 'Quadratic graph · the x-axis intersections correspond to real roots', xMin: -5, xMax: 5, yMin: -12, yMax: 18, xStep: 1, yStep: 5, functions: [{ kind: 'quadratic', a, b, c, label: 'y = ax² + bx + c' }] };
-    return { ...p(`For ${a}x² ${b < 0 ? '− ' + Math.abs(b) + 'x' : '+ ' + b + 'x'} ${c < 0 ? '− ' + Math.abs(c) : '+ ' + c} = 0, find the discriminant.`, b * b - 4 * a * c, 'Quadratic equations', 'quadratic-discriminant'), visualSpec };
+    return p(`For ${a}x² ${b < 0 ? '− ' + Math.abs(b) + 'x' : '+ ' + b + 'x'} ${c < 0 ? '− ' + Math.abs(c) : '+ ' + c} = 0, find the discriminant.`, b * b - 4 * a * c, 'Quadratic equations', 'quadratic-discriminant');
   }},
   { id: 'function', min: 11, max: 13, topics: ['precalculus', 'algebra'], make: () => {
     const a = ri(-5, 6) || 2, b = ri(-8, 8), x = ri(-4, 5);
-    const visualSpec = { type: 'graph', caption: 'Linear function · the marked input maps to its function value', xMin: -5, xMax: 5, yMin: -12, yMax: 12, xStep: 1, yStep: 2, functions: [{ kind: 'line', a, b, label: 'f(x)' }], points: [{ x, y: a*x+b, label: `(${x}, f(${x}))` }] };
-    return { ...p(`If f(x) = ${a}x ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}, find f(${x}).`, a * x + b, 'Functions', 'function'), visualSpec };
+    return p(`If f(x) = ${a}x ${b < 0 ? '− ' + Math.abs(b) : '+ ' + b}, find f(${x}).`, a * x + b, 'Functions', 'function');
   }},
   { id: 'limit', min: 13, max: 13, topics: ['limits'], make: () => {
     const a = ri(-3, 4) || 2, b = ri(-8, 9), x = ri(-4, 5);
@@ -257,18 +196,22 @@ const GENERATORS = [
   { id: 'derivative', min: 13, max: 13, topics: ['derivatives'], make: () => {
     const a = ri(1, 3), n = ri(2, 4), x = ri(-2, 2);
     const f = t => a * Math.pow(t, n), slope = a * n * Math.pow(x, n - 1), y0 = f(x);
-    const curveMax = Math.max(8, a * Math.pow(3, n)), curveMin = n % 2 ? -curveMax : 0;
-    const tangentIntercept = y0 - slope * x;
-    const visualSpec = { type: 'graph', caption: `Function and tangent line at x = ${x}`, xMin: -3, xMax: 3, yMin: curveMin, yMax: curveMax, xStep: 1, yStep: Math.max(1, Math.ceil((curveMax-curveMin)/6)), functions: [{ kind: 'polynomial', coefficients: Array.from({length:n+1},(_,i)=>i===n?a:0), label: 'f(x)' }, { kind: 'line', a: slope, b: tangentIntercept, label: 'tangent' }], points: [{ x, y: y0, label: 'P' }] };
-    return { ...p(`Let f(x) = ${a}x^${n}. Find f′(${x}).`, a * n * Math.pow(x, n - 1), 'Derivatives · Calculus I', 'derivative'), visualSpec };
+    const maxY = Math.max(12, a * Math.pow(3, n)), sx = 48, sy = 82 / maxY, ox = 170, oy = 116;
+    const curve = Array.from({length:61},(_,i)=>{const t=-3+i*.1;return `${i?'L':'M'}${ox+t*sx},${oy-f(t)*sy}`;}).join(' ');
+    const tangent = Array.from({length:41},(_,i)=>{const t=-2+i*.1;return `${i?'L':'M'}${ox+t*sx},${oy-(y0+slope*(t-x))*sy}`;}).join(' ');
+    const visual = `<div class="diagram-caption">Function curve and tangent at the selected x-value</div><svg viewBox="0 0 340 220" role="img" aria-label="Function curve with a tangent line at x equals ${x}"><g>${Array.from({length:11},(_,i)=>`<line x1="${25+i*29}" y1="12" x2="${25+i*29}" y2="205" class="graph-gridline"/><line x1="25" y1="${18+i*18.7}" x2="315" y2="${18+i*18.7}" class="graph-gridline"/>`).join('')}</g><line x1="25" y1="${oy}" x2="315" y2="${oy}" class="graph-axis"/><line x1="${ox}" y1="12" x2="${ox}" y2="205" class="graph-axis"/><path d="${curve}" class="graph-function-line"/><path d="${tangent}" class="diagram-guide"/><circle cx="${ox+x*sx}" cy="${oy-y0*sy}" r="5" class="graph-user-point"/></svg>`;
+    return { ...p(`Let f(x) = ${a}x^${n}. Find f′(${x}).`, a * n * Math.pow(x, n - 1), 'Derivatives · Calculus I', 'derivative'), visual };
   }},
   { id: 'integral', min: 13, max: 14, topics: ['integrals'], make: () => {
     const a = ri(1, 3), n = ri(1, 3), low = ri(0, 2), high = low + ri(1, 3);
     const value = a * (Math.pow(high, n + 1) - Math.pow(low, n + 1)) / (n + 1);
-    const ymax = Math.max(2, a * Math.pow(high, n) * 1.25);
-    const coefficients = Array.from({length:n+1},(_,i)=>i===n?a:0);
-    const visualSpec = { type: 'graph', caption: `Shaded area under the curve from x = ${low} to x = ${high}`, xMin: 0, xMax: high + 1, yMin: 0, yMax: ymax, xStep: 1, yStep: Math.max(1, Math.ceil(ymax/5)), functions: [{ kind: 'polynomial', coefficients, label: 'f(x)' }], shadedAreas: [{ function: { kind: 'polynomial', coefficients }, from: low, to: high, baseline: 0 }] };
-    return { ...p(`Evaluate the definite integral: ∫ from ${low} to ${high} of ${a}x^${n} dx.`, value, 'Definite integrals · Calculus II', 'integral', 'Enter an exact fraction or decimal.'), visualSpec };
+    const ymax = a * Math.pow(high, n) * 1.12 || 1, sx = 48, sy = 140/ymax, ox = 32, oy = 184;
+    const curvePts = Array.from({length:51},(_,i)=>{const t=high*i/50;return [ox+t*sx,oy-a*Math.pow(t,n)*sy];});
+    const curve = curvePts.map(([px,py],i)=>`${i?'L':'M'}${px},${py}`).join(' ');
+    const areaPts = Array.from({length:31},(_,i)=>{const t=low+(high-low)*i/30;return [ox+t*sx,oy-a*Math.pow(t,n)*sy];});
+    const area = `M${ox+low*sx},${oy} ` + areaPts.map(([px,py])=>`L${px},${py}`).join(' ') + ` L${ox+high*sx},${oy} Z`;
+    const visual = `<div class="diagram-caption">Shaded region represents the definite integral</div><svg viewBox="0 0 340 215" role="img" aria-label="Area under the curve between x equals ${low} and x equals ${high}"><g>${Array.from({length:7},(_,i)=>`<line x1="32" y1="${24+i*26}" x2="320" y2="${24+i*26}" class="graph-gridline"/>`).join('')}</g><line x1="32" y1="${oy}" x2="320" y2="${oy}" class="graph-axis"/><line x1="32" y1="16" x2="32" y2="${oy}" class="graph-axis"/><path d="${area}" fill="rgba(85,214,163,.23)" stroke="none"/><path d="${curve}" class="graph-function-line"/><line x1="${ox+low*sx}" y1="${oy}" x2="${ox+low*sx}" y2="${oy-a*Math.pow(low,n)*sy}" class="diagram-guide"/><line x1="${ox+high*sx}" y1="${oy}" x2="${ox+high*sx}" y2="${oy-a*Math.pow(high,n)*sy}" class="diagram-guide"/><text x="${ox+low*sx}" y="202" class="diagram-label" text-anchor="middle">${low}</text><text x="${ox+high*sx}" y="202" class="diagram-label" text-anchor="middle">${high}</text></svg>`;
+    return { ...p(`Evaluate the definite integral: ∫ from ${low} to ${high} of ${a}x^${n} dx.`, value, 'Definite integrals · Calculus II', 'integral', 'Enter an exact fraction or decimal.'), visual };
   }},
   { id: 'series', min: 14, max: 14, topics: ['series'], make: () => {
     const first = ri(1, 10), diff = ri(2, 6), terms = ri(4, 10);
@@ -280,8 +223,7 @@ const GENERATORS = [
   }},
   { id: 'partial', min: 15, max: 15, topics: ['multivariable'], make: () => {
     const a = ri(1, 4), b = ri(-4, 4), c = ri(1, 3), x = ri(-3, 4), y = ri(-3, 4);
-    const visualSpec = { type: 'surface-3d', kind: 'cross-term', a, b, c, caption: 'Surface of the multivariable quadratic function f(x,y)' };
-    return { ...p(`For f(x,y) = ${a}x² ${b < 0 ? '− ' + Math.abs(b) + 'xy' : '+ ' + b + 'xy'} + ${c}y², find ∂f/∂x at (${x}, ${y}).`, 2 * a * x + b * y, 'Partial derivatives · Calculus III', 'partial'), visualSpec };
+    return p(`For f(x,y) = ${a}x² ${b < 0 ? '− ' + Math.abs(b) + 'xy' : '+ ' + b + 'xy'} + ${c}y², find ∂f/∂x at (${x}, ${y}).`, 2 * a * x + b * y, 'Partial derivatives · Calculus III', 'partial');
   }},
   { id: 'double-integral', min: 15, max: 15, topics: ['multiple-integrals'], make: () => {
     const k = ri(1, 7), x1 = ri(0, 2), x2 = x1 + ri(1, 4), y1 = ri(0, 2), y2 = y1 + ri(1, 4);
@@ -297,17 +239,258 @@ const GENERATORS = [
   }}
 ];
 
+const PUZZLE_GENERATORS = [
+  { id: 'puzzle-digit-reversal', min: 4, max: 7, topics: ['numbers'], curriculumTopicIds: ['s01-02-place-value'], challenge: true, make: () => {
+    const tens = ri(2, 8), ones = ri(tens + 1, 9), number = tens * 10 + ones;
+    return { ...p(`A two-digit number has digits whose sum is ${tens + ones}. Reversing the digits makes the number ${9 * (ones - tens)} larger. What is the original number?`, number, 'Place value puzzle', 'puzzle-digit-reversal', 'Think about what reversing the tens and ones digits does to the value.'), challenge: true };
+  }},
+  { id: 'puzzle-factor-pair', min: 5, max: 8, topics: ['numbers'], curriculumTopicIds: ['s01-12-factors-and-multiples'], challenge: true, make: () => {
+    const a = ri(3, 12), b = ri(a + 1, a + 8), product = a * b, sum = a + b;
+    return { ...p(`Two positive integers have a product of ${product} and a sum of ${sum}. What is the smaller integer?`, a, 'Factor pair puzzle', 'puzzle-factor-pair', 'Use both clues together; the product alone is not enough.'), challenge: true };
+  }},
+  { id: 'puzzle-divisibility-remainder', min: 6, max: 9, topics: ['numbers'], curriculumTopicIds: ['s01-14-divisibility-rules'], challenge: true, make: () => {
+    const pairs = [[4, 3], [4, 5], [5, 7], [8, 9], [7, 5], [9, 4]];
+    const [a, b] = choice(pairs); // Coprime divisors guarantee a compatible remainder pair.
+    const r1 = ri(0, a - 1), r2 = ri(0, b - 1);
+    let n = 1;
+    while (n <= a * b && (n % a !== r1 || n % b !== r2)) n++;
+    if (n > a * b) n = a * b;
+    return { ...p(`Find the smallest positive integer that leaves a remainder of ${r1} when divided by ${a}, and a remainder of ${r2} when divided by ${b}.`, n, 'Remainder puzzle', 'puzzle-divisibility-remainder', 'Check each condition. Search systematically rather than guessing.'), challenge: true };
+  }},
+  { id: 'puzzle-triangle-angle-chase', min: 6, max: 10, topics: ['geometry'], curriculumTopicIds: ['s03-06-angle-relationships','s03-10-triangle-angle-properties'], challenge: true, make: () => {
+    const vertex = ri(36, 116);
+    const base = (180 - vertex) / 2;
+    const exterior = 180 - base;
+    const visual = `<svg viewBox="0 0 320 190" role="img" aria-label="Isosceles triangle with vertex angle and an exterior angle at the base"><path d="M70 150 L250 150 L160 35 Z" class="diagram-shape"/><line x1="70" y1="150" x2="30" y2="150" class="diagram-guide"/><text x="153" y="65" class="diagram-label">${vertex}°</text><text x="42" y="137" class="diagram-label">?°</text><text x="92" y="166" class="diagram-label">equal sides</text></svg>`;
+    return { ...p(`An isosceles triangle has a vertex angle of ${vertex}°. A straight line is extended from one base vertex. Find the exterior angle at that base vertex.`, exterior, 'Angle-chase puzzle', 'puzzle-triangle-angle-chase', 'First find each equal base angle, then use the straight-line angle relationship.'), visual, challenge: true };
+  }},
+  { id: 'puzzle-rectangle-dimensions', min: 6, max: 10, topics: ['geometry'], curriculumTopicIds: ['s03-15-perimeter-of-geometric-figures'], challenge: true, make: () => {
+    const width = ri(4, 12), extra = ri(2, 4), length = 2 * width + extra, perimeter = 2 * (length + width);
+    return { ...p(`A rectangle's length is ${extra} more than twice its width. Its perimeter is ${perimeter} units. Find its width.`, width, 'Rectangle reasoning puzzle', 'puzzle-rectangle-dimensions', 'Translate the relationship between length and width, then use the perimeter.'), challenge: true };
+  }},
+  { id: 'puzzle-consecutive-integers', min: 6, max: 10, topics: ['prealgebra','algebra'], curriculumTopicIds: ['s05-12-multi-step-equations','s06-14-linear-equations'], challenge: true, make: () => {
+    const first = ri(4, 28), count = choice([3,4,5]), sum = count * first + count * (count - 1) / 2;
+    return { ...p(`The sum of ${count} consecutive positive integers is ${sum}. What is the smallest integer?`, first, 'Consecutive-integers puzzle', 'puzzle-consecutive-integers', 'Represent the integers in order and use their total.'), challenge: true };
+  }},
+  { id: 'puzzle-missing-mean', min: 7, max: 12, topics: ['statistics'], curriculumTopicIds: ['s07-14-mean'], challenge: true, make: () => {
+    const values = Array.from({length:4},()=>ri(5,24)), missing = ri(8,30), mean = (values.reduce((a,b)=>a+b,0)+missing)/5;
+    return { ...p(`Five numbers have a mean of ${mean}. Four of the numbers are ${values.join(', ')}. What is the missing number?`, missing, 'Missing-data puzzle', 'puzzle-missing-mean', 'Use the mean to reconstruct the total of all five values.'), challenge: true };
+  }},
+  { id: 'puzzle-two-draw-probability', min: 8, max: 12, topics: ['probability'], curriculumTopicIds: ['s08-14-compound-probability'], challenge: true, make: () => {
+    const red = ri(3,7), blue = ri(3,7), total = red + blue;
+    return { ...p(`A bag contains ${red} red and ${blue} blue counters. Two counters are drawn without replacement. What is the probability that both are red?`, (red/total)*((red-1)/(total-1)), 'Two-draw probability puzzle', 'puzzle-two-draw-probability', 'The number of red counters changes after the first draw.'), challenge: true };
+  }},
+  { id: 'puzzle-midpoint-endpoint', min: 8, max: 12, topics: ['coordinate'], curriculumTopicIds: ['s09-07-midpoint-of-a-line-segment'], challenge: true, make: () => {
+    const ax = ri(-8,3), ay = ri(-8,3), mx = ri(-3,7), my = ri(-3,7);
+    const bx = 2 * mx - ax, by = 2 * my - ay;
+    return { ...p(`The midpoint of segment AB is M(${mx}, ${my}). If A is (${ax}, ${ay}), what is the x-coordinate of B?`, bx, 'Coordinate reasoning puzzle', 'puzzle-midpoint-endpoint', 'The midpoint is halfway between the two endpoints in each coordinate.'), challenge: true };
+  }},
+  { id: 'puzzle-pythagorean-triple', min: 7, max: 11, topics: ['geometry'], curriculumTopicIds: ['s03-09-triangles-and-their-classification'], challenge: true, make: () => {
+    const triples = [[3,4,5],[5,12,13],[8,15,17],[7,24,25]], [a,b,c] = choice(triples);
+    const swap = Math.random() < .5;
+    const leg1 = swap ? a : b, leg2 = swap ? b : a;
+    return { ...p(`A right triangle has perpendicular legs of ${leg1} and ${leg2} units. Find the hypotenuse.`, c, 'Pythagorean reasoning puzzle', 'puzzle-pythagorean-triple', 'Look for a Pythagorean triple or apply the Pythagorean theorem.'), challenge: true };
+  }},
+  { id: 'puzzle-composite-functions', min: 10, max: 12, topics: ['precalculus','algebra'], curriculumTopicIds: ['s11-04-composite-functions'], challenge: true, make: () => {
+    const a = ri(2,5), b = ri(-5,5), c = ri(1,4), x = ri(-3,4);
+    return { ...p(`Let f(x) = ${a}x ${b < 0 ? '− '+Math.abs(b) : '+ '+b} and g(x) = x² + ${c}. Find f(g(${x})).`, a * (x*x+c) + b, 'Composite-function puzzle', 'puzzle-composite-functions', 'Evaluate the inner function first, then substitute that result into the outer function.'), challenge: true };
+  }},
+  { id: 'puzzle-quadratic-roots', min: 10, max: 12, topics: ['algebra'], curriculumTopicIds: ['s06-18-quadratic-equations'], challenge: true, make: () => {
+    const r1 = ri(-5,4), r2 = ri(r1+1,7), sum = r1+r2, product = r1*r2;
+    return { ...p(`A monic quadratic has integer roots. The sum of its roots is ${sum} and their product is ${product}. What is the larger root?`, r2, 'Quadratic roots puzzle', 'puzzle-quadratic-roots', 'Use the relationships between roots and coefficients.'), challenge: true };
+  }},
+  { id: 'puzzle-derivative-tangent', min: 13, max: 13, topics: ['derivatives'], curriculumTopicIds: ['s12-13-basic-differentiation-rules','s12-14-power-rule'], challenge: true, make: () => {
+    const a = ri(1,4), b = ri(2,5), x = ri(-2,3);
+    return { ...p(`For f(x) = ${a}x^${b}, find the slope of the tangent at x = ${x}.`, a*b*Math.pow(x,b-1), 'Derivative reasoning puzzle', 'puzzle-derivative-tangent', 'Differentiate first, then evaluate the derivative at the given x-value.'), challenge: true };
+  }},
+  { id: 'puzzle-vector-missing-component', min: 15, max: 15, topics: ['vectors'], curriculumTopicIds: ['s14-03-dot-product-and-angle-between-vectors'], challenge: true, make: () => {
+    const a = ri(2,6), b = ri(1,5), z = choice([-4,-3,-2,-1,1,2,3,4]);
+    const x = ri(-4,4) * z, y = ri(-4,4) * z;
+    const answer = -(a*x + b*y) / z;
+    return { ...p(`Vectors u = (${a}, ${b}, ${z}) and v = (${x}, ${y}, ${answer}) are perpendicular. What must the third component of v be?`, answer, 'Vector reasoning puzzle', 'puzzle-vector-missing-component', 'Perpendicular vectors have a dot product of zero.'), challenge: true };
+  }}
+,
+  { id: 'puzzle-gcf-lcm-consecutive-ratio', min: 6, max: 9, topics: ['numbers'], curriculumTopicIds: ['s01-15-greatest-common-factor-gcf','s01-16-least-common-multiple-lcm'], challenge: true, make: () => {
+    const gcd = ri(2, 9), n = ri(2, 9), smaller = gcd * n, lcm = gcd * n * (n + 1);
+    return { ...p(`Two positive integers have a GCF of ${gcd} and an LCM of ${lcm}. Their ratio in simplest form is two consecutive integers. What is the smaller integer?`, smaller, 'GCF–LCM reasoning puzzle', 'puzzle-gcf-lcm-consecutive-ratio', 'Use the relationship between GCF, LCM, and the product of two integers. Then use the consecutive ratio clue.'), challenge: true };
+  }},
+  { id: 'puzzle-clock-angle', min: 6, max: 10, topics: ['geometry'], curriculumTopicIds: ['s03-04-angles-and-angle-measurement','s03-06-angle-relationships'], challenge: true, make: () => {
+    const hour = ri(1, 11), minute = choice([0, 5, 10, 15, 20, 25, 30, 35, 40, 45, 50, 55]);
+    const hourAngle = (hour % 12) * 30 + minute * 0.5, minuteAngle = minute * 6;
+    const raw = Math.abs(hourAngle - minuteAngle), answer = Math.min(raw, 360 - raw);
+    const time = `${hour}:${String(minute).padStart(2, '0')}`;
+    return { ...p(`At exactly ${time}, what is the smaller angle between the hour hand and minute hand of an analog clock?`, answer, 'Clock-angle puzzle', 'puzzle-clock-angle', 'Remember that the hour hand also moves between the hour marks. The hour hand moves 0.5° per minute.'), challenge: true };
+  }},
+  { id: 'puzzle-three-consecutive-product', min: 7, max: 10, topics: ['numbers', 'algebra'], curriculumTopicIds: ['s01-12-factors-and-multiples','s05-12-multi-step-equations'], challenge: true, make: () => {
+    const first = ri(2, 13), product = first * (first + 1) * (first + 2), middle = first + 1;
+    return { ...p(`The product of three consecutive positive integers is ${product}. What is the middle integer?`, middle, 'Consecutive-product puzzle', 'puzzle-three-consecutive-product', 'The three integers are close together. Test consecutive triples or use a cubic relationship.'), challenge: true };
+  }},
+  { id: 'puzzle-equal-distance-average-speed', min: 8, max: 12, topics: ['ratios'], curriculumTopicIds: ['s04-08-rates-and-their-applications'], challenge: true, make: () => {
+    const outward = ri(30, 90), returnSpeed = ri(30, 90);
+    const average = 2 * outward * returnSpeed / (outward + returnSpeed);
+    return { ...p(`A cyclist travels from home to a town at ${outward} km/h and returns along the same route at ${returnSpeed} km/h. What is the average speed for the entire round trip?`, average, 'Average-speed reasoning puzzle', 'puzzle-equal-distance-average-speed', 'The two parts have equal distances, not equal travel times. Average speed is total distance divided by total time.'), challenge: true };
+  }}
+];
+GENERATORS.push(...PUZZLE_GENERATORS);
+
+
+const EXTRA_TOPIC_GENERATORS = [
+  { id: 'place-value-digit-value', min: 2, max: 6, topics: ['numbers'], make: () => {
+    const n = ri(1000, 99999), place = choice([10,100,1000,10000]);
+    const digit = Math.floor(n / place) % 10, label = ({10:'tens',100:'hundreds',1000:'thousands',10000:'ten-thousands'})[place];
+    return p(`In the number ${n}, what is the value of the digit in the ${label} place?`, digit * place, 'Place value', 'place-value-digit-value');
+  }},
+  { id: 'gcf-pair', min: 5, max: 8, topics: ['numbers'], make: () => {
+    const a = ri(12,48), b = ri(12,48); let x=a,y=b; while(y){[x,y]=[y,x%y];}
+    return p(`Find the greatest common factor (GCF) of ${a} and ${b}.`, x, 'Factors and multiples', 'gcf-pair');
+  }},
+  { id: 'lcm-pair', min: 5, max: 8, topics: ['numbers'], make: () => {
+    const a = ri(3,18), b = ri(3,18); let x=a,y=b; while(y){[x,y]=[y,x%y];}
+    return p(`Find the least common multiple (LCM) of ${a} and ${b}.`, a*b/x, 'Factors and multiples', 'lcm-pair');
+  }},
+  { id: 'divisibility-check', min: 4, max: 8, topics: ['numbers'], make: () => {
+    const n = ri(20,999), divisor = choice([2,3,5,9,10]);
+    const answer = n % divisor === 0 ? 'Yes' : 'No';
+    return { ...p(`Is ${n} divisible by ${divisor}?`, answer, 'Divisibility rules', 'divisibility-check'), options: ['Yes','No'] };
+  }},
+  { id: 'linear-pair-angle', min: 5, max: 9, topics: ['geometry'], make: () => {
+    const known = ri(18,162);
+    return p(`Two angles form a linear pair. If one angle measures ${known}°, what is the measure of the other angle?`, 180-known, 'Angle relationships', 'linear-pair-angle');
+  }},
+  { id: 'rectangle-perimeter', min: 3, max: 8, topics: ['geometry'], make: () => {
+    const length=ri(5,24), width=ri(3,16);
+    const visual = `<svg viewBox="0 0 320 180" role="img" aria-label="Rectangle with length ${length} and width ${width}"><rect x="75" y="35" width="170" height="100" class="diagram-shape"/><text x="160" y="25" class="diagram-label" text-anchor="middle">${length} units</text><text x="253" y="90" class="diagram-label">${width} units</text></svg>`;
+    return { ...p(`Find the perimeter of a rectangle with length ${length} units and width ${width} units.`, 2*(length+width), 'Perimeter', 'rectangle-perimeter'), visual };
+  }},
+  { id: 'multi-step-parentheses', min: 6, max: 10, topics: ['prealgebra','algebra'], make: () => {
+    const a=ri(2,6), b=ri(1,8), x=ri(2,12), total=a*(x+b);
+    return p(`Solve for x: ${a}(x + ${b}) = ${total}.`, x, 'Multi-step equations', 'multi-step-parentheses');
+  }},
+  { id: 'compound-red-draw', min: 8, max: 12, topics: ['probability'], make: () => {
+    const red=ri(3,8), blue=ri(2,8), total=red+blue;
+    return p(`A bag has ${red} red and ${blue} blue counters. Two are drawn without replacement. Find the probability that both are red.`, (red/total)*((red-1)/(total-1)), 'Compound probability', 'compound-red-draw', 'The first draw changes the number of red counters and the total.');
+  }},
+  { id: 'midpoint-x-coordinate', min: 8, max: 12, topics: ['coordinate'], make: () => {
+    const x1=ri(-8,8), x2=ri(-8,8), y1=ri(-8,8), y2=ri(-8,8);
+    return p(`Find the x-coordinate of the midpoint of A(${x1}, ${y1}) and B(${x2}, ${y2}).`, (x1+x2)/2, 'Midpoint', 'midpoint-x-coordinate');
+  }},
+  { id: 'composite-function-value', min: 10, max: 12, topics: ['precalculus','algebra'], make: () => {
+    const a=ri(1,5), b=ri(-5,5), x=ri(-4,4), inside=x*x+1;
+    return p(`Let f(x) = ${a}x ${b<0?'− '+Math.abs(b):'+ '+b} and g(x) = x² + 1. Find f(g(${x})).`, a*inside+b, 'Composite functions', 'composite-function-value');
+  }}
+];
+GENERATORS.push(...EXTRA_TOPIC_GENERATORS);
+
+const GENERATOR_TOPIC_MAP = {
+  'place-value-digit-value': ['s01-02-place-value'],
+  'gcf-pair': ['s01-15-greatest-common-factor-gcf'],
+  'lcm-pair': ['s01-16-least-common-multiple-lcm'],
+  'divisibility-check': ['s01-14-divisibility-rules'],
+  'linear-pair-angle': ['s03-06-angle-relationships'],
+  'rectangle-perimeter': ['s03-15-perimeter-of-geometric-figures'],
+  'multi-step-parentheses': ['s05-12-multi-step-equations'],
+  'compound-red-draw': ['s08-14-compound-probability'],
+  'midpoint-x-coordinate': ['s09-07-midpoint-of-a-line-segment'],
+  'composite-function-value': ['s11-04-composite-functions'],
+  'prime-choice': ['s01-13-prime-and-composite-numbers'],
+  'addition': ['s01-07-addition-of-whole-numbers'],
+  'subtraction': ['s01-08-subtraction-of-whole-numbers'],
+  'multiplication': ['s01-09-multiplication-of-whole-numbers'],
+  'division': ['s01-10-division-of-whole-numbers'],
+  'order': ['s01-11-order-of-operations-pemdas'],
+  'exponent': ['s01-19-exponents-and-powers'],
+  'fraction-add': ['s02-08-addition-of-fractions'],
+  'fraction-multiply': ['s02-10-multiplication-of-fractions'],
+  'decimal': ['s02-16-addition-of-decimals'],
+  'percentage': ['s04-16-percentages'],
+  'ratio': ['s04-02-writing-ratios-in-different-forms'],
+  'linear': ['s05-11-two-step-equations','s06-14-linear-equations'],
+  'root': ['s01-19-exponents-and-powers'],
+  'rectangle': ['s03-16-area-of-basic-shapes'],
+  'triangle-area': ['s03-16-area-of-basic-shapes'],
+  'circle-area': ['s03-17-circumference-and-area-of-circles'],
+  'triangle-angle': ['s03-10-triangle-angle-properties'],
+  'plot-point': ['s09-03-plotting-points'],
+  'line-graph-value': ['s09-14-graphing-linear-equations'],
+  'statistics-chart': ['s07-08-bar-graphs'],
+  'distance': ['s09-06-distance-between-two-points'],
+  'graph-read': ['s09-03-plotting-points'],
+  'slope': ['s09-08-slope-of-a-line'],
+  'mean': ['s07-14-mean'],
+  'probability': ['s08-05-simple-probability'],
+  'trig': ['s10-07-sine'],
+  'quadratic-discriminant': ['s06-18-quadratic-equations'],
+  'function': ['s11-01-functions-and-function-notation'],
+  'limit': ['s12-03-limits-and-limit-notation'],
+  'derivative': ['s12-13-basic-differentiation-rules'],
+  'integral': ['s13-02-definite-integrals'],
+  'series': ['s13-18-infinite-series-and-convergence-tests'],
+  'dot-product': ['s14-03-dot-product-and-angle-between-vectors'],
+  'partial': ['s14-09-partial-derivatives'],
+  'double-integral': ['s14-16-double-integrals'],
+  'divergence': ['s14-20-green-s-theorem-stokes-theorem-and-the-divergence-theorem'],
+  'word-distance': ['s04-08-rates-and-their-applications'],
+  'puzzle-digit-reversal': ['s01-02-place-value'],
+  'puzzle-factor-pair': ['s01-12-factors-and-multiples'],
+  'puzzle-divisibility-remainder': ['s01-14-divisibility-rules'],
+  'puzzle-triangle-angle-chase': ['s03-06-angle-relationships','s03-10-triangle-angle-properties'],
+  'puzzle-rectangle-dimensions': ['s03-15-perimeter-of-geometric-figures'],
+  'puzzle-consecutive-integers': ['s05-12-multi-step-equations','s06-14-linear-equations'],
+  'puzzle-missing-mean': ['s07-14-mean'],
+  'puzzle-two-draw-probability': ['s08-14-compound-probability'],
+  'puzzle-midpoint-endpoint': ['s09-07-midpoint-of-a-line-segment'],
+  'puzzle-pythagorean-triple': ['s03-09-triangles-and-their-classification'],
+  'puzzle-composite-functions': ['s11-04-composite-functions'],
+  'puzzle-quadratic-roots': ['s06-18-quadratic-equations'],
+  'puzzle-derivative-tangent': ['s12-13-basic-differentiation-rules','s12-14-power-rule'],
+  'puzzle-vector-missing-component': ['s14-03-dot-product-and-angle-between-vectors'],
+  'puzzle-gcf-lcm-consecutive-ratio': ['s01-15-greatest-common-factor-gcf','s01-16-least-common-multiple-lcm'],
+  'puzzle-clock-angle': ['s03-04-angles-and-angle-measurement','s03-06-angle-relationships'],
+  'puzzle-three-consecutive-product': ['s01-12-factors-and-multiples','s05-12-multi-step-equations'],
+  'puzzle-equal-distance-average-speed': ['s04-08-rates-and-their-applications']
+};
+for (const generator of GENERATORS) generator.curriculumTopicIds = GENERATOR_TOPIC_MAP[generator.id] || [];
+const GENERATORS_BY_TOPIC = new Map();
+for (const generator of GENERATORS) for (const topicId of generator.curriculumTopicIds) {
+  const pool = GENERATORS_BY_TOPIC.get(topicId) || [];
+  pool.push(generator);
+  GENERATORS_BY_TOPIC.set(topicId, pool);
+}
+function topicGenerators(topicId) {
+  const engine = window.MathIbaBAOQuestionEngine;
+  const templates = engine?.templatesFor(topicId) || [];
+  const topic = TOPICS.find(item => item.id === topicId);
+  if (topic && templates.length === Number(topic.templateTarget || 15)) {
+    return templates.map(template => ({
+      id: template.id, name: template.name, challenge: !!template.challenge,
+      min: topic.range[0], max: topic.range[1], curriculumTopicIds: [topicId]
+    }));
+  }
+  return [];
+}
+function isTopicPracticeReady(topicId) {
+  const topic = TOPICS.find(item => item.id === topicId);
+  const templates = window.MathIbaBAOQuestionEngine?.templatesFor(topicId) || [];
+  return !!topic && templates.length === Number(topic.templateTarget || 15);
+}
+function topicPackStatus(topicId) {
+  const topic = getTopic(topicId);
+  const count = window.MathIbaBAOQuestionEngine?.templatesFor(topicId)?.length || 0;
+  const target = Number(topic.templateTarget || 15);
+  return count === target ? `${count}/${target} templates ready` : `${count}/${target} templates · incomplete`;
+}
+
+
 function p(question, answer, category, generator, context = '') {
   return { question, answer, category, generator, context, topicId: generatorTopic(generator) };
 }
 function generatorTopic(id) {
   const found = GENERATORS.find(g => g.id === id);
-  return found ? found.topics[0] : 'numbers';
+  return found?.curriculumTopicIds?.[0] || found?.topics?.[0] || TOPICS[0].id;
 }
 function ri(min, max) { return Math.floor(Math.random() * (max - min + 1)) + min; }
 function choice(items) { return items[Math.floor(Math.random() * items.length)]; }
 function clamp(value, min, max) { return Math.min(max, Math.max(min, value)); }
-function gcd(a, b) { return b ? gcd(b, a % b) : Math.abs(a); }
 function levelLabel(level) {
   if (level >= 15) return 'Calculus III';
   if (level >= 14) return 'Calculus II';
@@ -317,36 +500,48 @@ function levelLabel(level) {
   return part > 0 ? `Grade ${grade}.${part}` : `Grade ${grade}`;
 }
 function getTopic(id) { return TOPICS.find(t => t.id === id) || TOPICS[0]; }
+function getSection(sectionNumber) { return CURRICULUM_SECTIONS.find(section => section.number === Number(sectionNumber)); }
+function getSectionTopics(sectionNumber) { return TOPICS.filter(topic => topic.sectionNumber === Number(sectionNumber)); }
+function sectionPracticeTopics(sectionNumber) { return getSectionTopics(sectionNumber).filter(topic => isTopicPracticeReady(topic.id)); }
 function makeProblem(level, topicId = null) {
-  let candidates = GENERATORS.filter(g => level >= g.min && level <= g.max);
   if (topicId) {
-    candidates = candidates.filter(g => g.topics.includes(topicId));
-  } else {
-    const weak = TOPICS.filter(t => {
-      const record = state.topicStats[t.id];
-      return record && record.attempts >= 2 && record.mastery < 55 && level >= t.range[0] && level <= t.range[1];
-    });
-    if (weak.length && Math.random() < .32) {
-      const weakId = choice(weak).id;
-      const weakCandidates = candidates.filter(g => g.topics.includes(weakId));
-      if (weakCandidates.length) candidates = weakCandidates;
+    const topic = getTopic(topicId);
+    const engine = window.MathIbaBAOQuestionEngine;
+    if (!isTopicPracticeReady(topicId) || !engine) {
+      throw new Error(`The complete offline generator pack for ${topic.name} is not available.`);
     }
+    const result = engine.generate(topicId, { level });
+    result.level = level;
+    result.topicId = topicId;
+    result.curriculumTopicId = topicId;
+    result.topicName = topic.name;
+    result.category = topic.name;
+    result.sectionNumber = topic.sectionNumber;
+    result.sectionName = topic.sectionName;
+    result.id = `${Date.now()}-${Math.random().toString(16).slice(2, 7)}`;
+    return result;
   }
-  if (!candidates.length && topicId) candidates = GENERATORS.filter(g => g.topics.includes(topicId));
-  if (!candidates.length) candidates = GENERATORS.filter(g => level >= g.min && level <= g.max);
+  let candidates = GENERATORS.filter(g => level >= g.min && level <= g.max);
   if (!candidates.length) candidates = GENERATORS.filter(g => g.max <= 12 && g.min <= Math.ceil(level));
-  const generator = choice(candidates);
+  if (!candidates.length) candidates = GENERATORS;
+  const puzzleCandidates = candidates.filter(generator => generator.challenge);
+  const standardCandidates = candidates.filter(generator => !generator.challenge);
+  const usePuzzle = puzzleCandidates.length && Math.random() < .24;
+  const generator = choice(usePuzzle ? puzzleCandidates : (standardCandidates.length ? standardCandidates : candidates));
   const result = generator.make(level);
   result.level = level;
-  result.topicId = topicId || result.topicId;
+  result.topicId = result.topicId || generatorTopic(generator.id);
   result.topicName = getTopic(result.topicId).name;
+  result.sectionNumber = getTopic(result.topicId).sectionNumber;
   result.id = `${Date.now()}-${Math.random().toString(16).slice(2, 7)}`;
+  result.challenge = !!generator.challenge || !!result.challenge;
+  result.templateId = generator.id;
   return result;
 }
 
 function freshState() {
   return {
-    profileName: 'Guest', placed: false, level: 1,
+    profileName: 'Guest', placed: false, level: 1, curriculumVersion: CURRICULUM_VERSION,
     stats: { solved: 0, attempted: 0, correctFirst: 0, wrongTotal: 0, currentStreak: 0, bestStreak: 0, lastSolvedDate: null, correctRun: 0 },
     topicStats: {}, history: [],
     daily: { date: localDateKey(), completed: 0, correct: 0, topicId: null, complete: false },
@@ -377,6 +572,13 @@ function loadState() {
   } catch { return freshState(); }
 }
 let state = loadState();
+if (state.curriculumVersion !== CURRICULUM_VERSION) {
+  // Old saves used 19 broad tracks. Do not translate those counters into mastery of 280 narrow topics.
+  state.unlimited = { topicIndex: 0, currentAttempts: 0, currentCorrect: 0, mastered: [], started: false };
+  if (state.daily.topicId && !TOPICS.some(topic => topic.id === state.daily.topicId)) state.daily = { date: localDateKey(), completed: 0, correct: 0, topicId: null, complete: false };
+  state.curriculumVersion = CURRICULUM_VERSION;
+  try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
+}
 let currentProblem = null;
 let session = null;
 let solvedCurrent = false;
@@ -384,7 +586,6 @@ let currentHadWrong = false;
 let currentRetryUsed = false;
 let currentAttemptRecorded = false;
 let selectedPlotPoint = null;
-let selectedGraphPoints = [];
 let mathField = null;
 let answerPreviewTimer = null;
 let selectedChoice = null;
@@ -407,18 +608,6 @@ function accuracy() {
   const count = state.stats.correctFirst + state.stats.wrongTotal;
   return count ? Math.round(state.stats.correctFirst / count * 100) : null;
 }
-function updateCurriculumPilotUI() {
-  const engine = window.MathIbaBAOQuestionEngine;
-  if (!engine) return;
-  const coverage = engine.coverage();
-  const label = $('#curriculum-coverage-label');
-  const target = $('#curriculum-target-label');
-  const fill = $('#curriculum-coverage-fill');
-  if (label) label.textContent = `${coverage.implementedTemplates} templates implemented · ${coverage.implementedTopics} of ${coverage.topicCount} topic packs`;
-  if (target) target.textContent = `${coverage.plannedTemplates.toLocaleString()} total templates planned across the catalog. Only completed, tested packs are counted as implemented.`;
-  if (fill) fill.style.width = `${coverage.topicCount ? coverage.implementedTopics / coverage.topicCount * 100 : 0}%`;
-}
-
 function updateUI() {
   ensureSkipDate();
   const level = state.placed ? levelLabel(state.level) : 'Placement needed';
@@ -456,32 +645,92 @@ function updateUI() {
   $('#daily-review').hidden = !state.daily.complete;
   $('#daily-review').textContent = state.daily.complete ? `Practice ${suggestedTopic.name} again →` : 'Continue practicing today’s topic →';
   const currentUnlimitedTopic = TOPICS[Math.min(state.unlimited.topicIndex, TOPICS.length - 1)];
-  $('#unlimited-current').textContent = state.unlimited.topicIndex >= TOPICS.length ? 'All current topic tracks mastered' : `Next topic · ${currentUnlimitedTopic.name} · ${state.unlimited.currentAttempts}/12 attempts`;
+  $('#unlimited-current').textContent = state.unlimited.topicIndex >= TOPICS.length ? 'All 280 topics mastered' : `Topic ${state.unlimited.topicIndex + 1} of ${TOPICS.length} · ${currentUnlimitedTopic.name} · ${state.unlimited.currentAttempts}/12 attempts`;
   renderMastery();
   renderHistory();
   renderAchievements();
   renderTopics();
   renderRetain();
-  updateCurriculumPilotUI();
 }
 
 function renderTopicPreviews() {
-  const list = ['numbers', 'fractions', 'algebra', 'trigonometry'].map(getTopic);
-  $('#topic-preview-grid').innerHTML = list.map(t => `
-    <button class="topic-card" data-topic="${t.id}"><span class="topic-arrow">↗</span><span class="topic-symbol">${t.icon}</span><strong>${t.name}</strong><small>${t.grade}</small></button>
-  `).join('');
+  const list = TOPICS.filter(topic => isTopicPracticeReady(topic.id)).slice(0, 4);
+  $('#topic-preview-grid').innerHTML = list.map(topic => `
+    <button class="topic-card" data-practice-topic="${topic.id}"><span class="topic-arrow">↗</span><span class="topic-symbol">${topic.icon}</span><strong>${escapeHTML(topic.name)}</strong><small>${escapeHTML(topic.sectionName)}</small></button>
+  `).join('') || '<div class="empty-state">Topic packs are being prepared.</div>';
 }
 function renderTopics(filter = 'all') {
-  const topics = TOPICS.filter(t => filter === 'all' || t.group === filter);
-  $('#topics-grid').innerHTML = topics.map(t => {
-    const stat = state.topicStats[t.id];
-    const mastery = stat ? Math.round(stat.mastery) : 0;
-    return `<button class="topic-track-card" data-topic="${t.id}">
-      <div class="topic-track-top"><span class="topic-track-icon">${t.icon}</span><span class="topic-grade">${t.grade}</span></div>
-      <strong>${t.name}</strong><p>${t.description}</p>
-      <div class="topic-track-bottom"><span>${stat ? `${stat.attempts} attempts` : 'Ready to practice'}</span><b>${stat ? `${mastery}% mastery` : 'Start →'}</b></div>
-    </button>`;
+  const sections = CURRICULUM_SECTIONS.filter(section => filter === 'all' || section.group === filter);
+  const engineCoverage = window.MathIbaBAOQuestionEngine?.coverage();
+  if (engineCoverage) {
+    $('#curriculum-coverage-label').textContent = `${engineCoverage.implementedTemplates.toLocaleString()} registered template entries · ${engineCoverage.implementedTopics}/${engineCoverage.topicCount} topics`;
+    $('#curriculum-coverage-fill').style.width = `${engineCoverage.plannedTemplates ? engineCoverage.implementedTemplates / engineCoverage.plannedTemplates * 100 : 0}%`;
+    $('#curriculum-target-label').textContent = 'All catalog topics have offline generator packs. Fresh problem values are generated locally; no AI or API calls are required.';
+  }
+  $('#sections-grid').hidden = false;
+  $('#section-detail').hidden = true;
+  $('#sections-grid').innerHTML = sections.map(section => {
+    const all = getSectionTopics(section.number);
+    const ready = sectionPracticeTopics(section.number).length;
+    return `<article class="section-track-card">
+      <div class="section-track-top"><span class="section-track-icon">${section.icon}</span><span class="topic-grade">${escapeHTML(section.grade)}</span></div>
+      <strong>Section ${section.number} · ${escapeHTML(section.name)}</strong>
+      <p>${all.length} topics · ${ready}/${all.length} have practice generators</p>
+      <div class="section-track-bottom"><span>${ready === all.length ? 'All topics can be practiced' : ready ? 'Partial topic coverage' : 'Generator packs in development'}</span><button class="button button-secondary" data-open-section="${section.number}">Open section →</button></div>
+    </article>`;
   }).join('');
+}
+function openSectionDetail(sectionNumber) {
+  const section = getSection(sectionNumber);
+  if (!section) return;
+  const topics = getSectionTopics(sectionNumber);
+  const ready = topics.filter(topic => isTopicPracticeReady(topic.id));
+  const remaining = topics.length - ready.length;
+  $('#sections-grid').hidden = true;
+  $('#section-detail').hidden = false;
+  $('#section-detail-title').textContent = `Section ${section.number} · ${section.name}`;
+  $('#section-detail-grade').textContent = `${section.grade} · ${topics.length} topics`;
+  $('#section-detail-coverage').textContent = ready.length === topics.length
+    ? `All ${topics.length} topics have practice generators. Section practice cycles through every topic in order.`
+    : ready.length
+      ? `Section practice currently covers all ${ready.length} topics with generators. ${remaining} topic packs are still being developed and are not included yet.`
+      : `No topic generators are ready in this section yet. Each topic is listed below as it is developed.`;
+  $('#practice-whole-section').disabled = ready.length === 0;
+  $('#practice-whole-section').textContent = ready.length === topics.length
+    ? `Practice entire section · ${topics.length} topics →`
+    : `Practice section · ${ready.length}/${topics.length} available topics →`;
+  $('#section-topics-grid').innerHTML = topics.map((topic, index) => {
+    const stat = state.topicStats[topic.id];
+    const canPractice = isTopicPracticeReady(topic.id);
+    return `<article class="section-topic-row">
+      <div class="section-topic-order">${String(index + 1).padStart(2,'0')}</div>
+      <div class="section-topic-main"><strong>${escapeHTML(topic.name)}</strong><small>${escapeHTML(topic.difficultyBand || 'Topic')} · ${stat ? `${stat.attempts} attempts · ${Math.round(stat.mastery)}% practice mastery` : 'Not attempted yet'}</small></div>
+      <div class="section-topic-actions"><span class="topic-pack-status ${canPractice ? 'ready' : 'pending'}">${escapeHTML(topicPackStatus(topic.id))}</span><button class="button ${canPractice ? 'button-secondary' : 'button-ghost'}" data-practice-topic="${topic.id}" ${canPractice ? '' : 'disabled'}>${canPractice ? 'Practice topic' : 'In development'}</button></div>
+    </article>`;
+  }).join('');
+  $('#section-detail').dataset.sectionNumber = String(sectionNumber);
+}
+function beginSectionPractice(sectionNumber) {
+  const section = getSection(sectionNumber);
+  const allTopics = getSectionTopics(sectionNumber);
+  const readyTopics = sectionPracticeTopics(sectionNumber);
+  if (!section || !readyTopics.length) { showToast('No validated topic generators are ready in this section yet.'); return; }
+  const topicIds = readyTopics.map(topic => topic.id);
+  session = { mode: 'section-practice', sectionNumber: section.number, sectionName: section.name, topicIds, sectionCursor: 0, index: 0, fullCoverage: topicIds.length === allTopics.length };
+  showToast(session.fullCoverage
+    ? `Section practice started: all ${topicIds.length} topics in ${section.name}.`
+    : `Section practice started: all ${topicIds.length} currently available topics in ${section.name}. ${allTopics.length - topicIds.length} topic packs remain in development.`);
+  launchNextSectionProblem();
+}
+function launchNextSectionProblem() {
+  if (!session || session.mode !== 'section-practice') return;
+  const topicId = window.MathIbaBAOProgression.nextSectionTopic(session.topicIds, session.sectionCursor);
+  session.sectionCursor++;
+  session.topicId = topicId;
+  const topic = getTopic(topicId);
+  const level = topicLevel(topic);
+  session.topicLevel = level;
+  launchProblem(makeProblem(level, topicId));
 }
 function renderRetain() {
   const needsWork = TOPICS.filter(topic => {
@@ -492,10 +741,10 @@ function renderRetain() {
   $('#retain-summary-copy').textContent = needsWork.length ? 'Start with the topics where your current mastery is lowest. Retain practice never changes your Unlimited Mode topic position.' : 'As you solve problems, topics and mistakes will appear here.';
   $('#retain-topics-grid').innerHTML = needsWork.length ? needsWork.map(topic => {
     const stat = state.topicStats[topic.id];
-    return `<button class="topic-track-card" data-topic="${topic.id}"><div class="topic-track-top"><span class="topic-track-icon">${topic.icon}</span><span class="topic-grade">${topic.grade}</span></div><strong>${topic.name}</strong><p>${topic.description}</p><div class="topic-track-bottom"><span>${stat.wrong} missed · ${stat.attempts} attempts</span><b>${Math.round(stat.mastery)}% mastery · Review →</b></div></button>`;
+    return `<button class="topic-track-card" data-practice-topic="${topic.id}"><div class="topic-track-top"><span class="topic-track-icon">${topic.icon}</span><span class="topic-grade">${topic.grade}</span></div><strong>${topic.name}</strong><p>${topic.description}</p><div class="topic-track-bottom"><span>${stat.wrong} missed · ${stat.attempts} attempts</span><b>${Math.round(stat.mastery)}% mastery · Review →</b></div></button>`;
   }).join('') : '<div class="empty-state">Your Retain topics will appear here after you have tried some problems.</div>';
   const mistakes = state.history.filter(item => ['incorrect', 'unknown'].includes(item.result)).slice(0, 8);
-  $('#retain-mistakes').innerHTML = mistakes.length ? mistakes.map(item => `<div class="history-item"><span class="history-status wrong">×</span><div class="history-main"><strong>${escapeHTML(item.question)}</strong><small>${escapeHTML(item.category)} · ${escapeHTML(item.level)}</small></div><div class="history-answer">${item.result === 'unknown' ? 'I don’t know' : `Entry: ${escapeHTML(item.answer || '—')}`}<button class="text-button retain-practice" data-topic="${escapeHTML(item.topicId || 'numbers')}">Practice topic →</button></div></div>`).join('') : '<div class="empty-state">No missed questions recorded yet.</div>';
+  $('#retain-mistakes').innerHTML = mistakes.length ? mistakes.map(item => `<div class="history-item"><span class="history-status wrong">×</span><div class="history-main"><strong>${escapeHTML(item.question)}</strong><small>${escapeHTML(item.category)} · ${escapeHTML(item.level)}</small></div><div class="history-answer">${item.result === 'unknown' ? 'I don’t know' : `Entry: ${escapeHTML(item.answer || '—')}`}<button class="text-button retain-practice" data-practice-topic="${escapeHTML(item.topicId || TOPICS[0].id)}">Practice topic →</button></div></div>`).join('') : '<div class="empty-state">No missed questions recorded yet.</div>';
 }
 
 function renderMastery() {
@@ -567,11 +816,13 @@ function beginAdaptive() {
   launchProblem(makeProblem(state.level));
 }
 function topicLevel(topic) {
+  // Use the user's placement level when it belongs to this topic's grade band;
+  // otherwise use the lower bound so a topic can still be practiced at its intended entry level.
   return clamp(state.level || topic.range[0], topic.range[0], topic.range[1]);
 }
 function getDailyTopic() {
   const level = state.placed ? state.level : 1;
-  const options = TOPICS.filter(topic => topic.range[0] <= level && topic.range[1] >= level && GENERATORS.some(gen => gen.topics.includes(topic.id) && gen.min <= level && gen.max >= level));
+  const options = TOPICS.filter(topic => topic.range[0] <= level && topic.range[1] >= level && isTopicPracticeReady(topic.id));
   if (!options.length) return TOPICS[0];
   const dayNumber = Math.floor(Date.parse(`${localDateKey()}T00:00:00+08:00`) / 86400000);
   return options[((dayNumber % options.length) + options.length) % options.length];
@@ -591,43 +842,41 @@ function beginDailyReview() {
   session = { mode: 'daily-review', topicId: topic.id, index: 0, startLevel: topicLevel(topic), topicLevel: topicLevel(topic) };
   launchProblem(makeProblem(session.startLevel, topic.id));
 }
+function pauseAtUnavailableTopic(topic) {
+  saveState();
+  session = null;
+  $('#problem-screen').hidden = true;
+  currentProblem = null;
+  resetSketchWorkspace();
+  showView('topics');
+  renderTopics('all');
+  openSectionDetail(topic.sectionNumber);
+  showToast(`Next in order: ${topic.name}. Its validated question pack is still in development; no topic was skipped.`);
+}
 function beginUnlimited() {
   if (!state.placed) { beginPlacement(); showToast('Complete placement first. Unlimited Mode will start from your assessed level.'); return; }
   if (state.unlimited.topicIndex >= TOPICS.length) {
     state.unlimited = { topicIndex: 0, currentAttempts: 0, currentCorrect: 0, mastered: [], started: false };
   }
-  if (!state.unlimited.started && state.unlimited.topicIndex === 0) {
-    const startingIndex = TOPICS.findIndex(topic => topic.range[0] <= state.level && topic.range[1] >= state.level);
-    state.unlimited.topicIndex = Math.max(0, startingIndex);
+  if (!state.unlimited.started) {
+    // Placement sets problem difficulty only. It never skips curriculum topics.
+    state.unlimited.topicIndex = Math.max(0, Math.min(state.unlimited.topicIndex || 0, TOPICS.length - 1));
     state.unlimited.started = true;
   }
   saveState();
   const idx = Math.min(state.unlimited.topicIndex, TOPICS.length - 1);
   const topic = TOPICS[idx];
+  if (!isTopicPracticeReady(topic.id)) { pauseAtUnavailableTopic(topic); return; }
   const level = Math.max(topic.range[0], Math.min(topic.range[1], state.level));
   session = { mode: 'unlimited', topicId: topic.id, index: state.unlimited.currentAttempts, startLevel: level };
   launchProblem(makeProblem(level, topic.id));
 }
 function beginTopic(topicId) {
+  if (!isTopicPracticeReady(topicId)) { showToast('This topic-specific generator pack is still in development. Choose a topic marked ready.'); return; }
   const topic = getTopic(topicId);
   const startLevel = state.placed ? clamp(state.level, topic.range[0], topic.range[1]) : Math.max(topic.range[0], 1);
   session = { mode: 'topic', topicId, index: 0, startLevel, topicLevel: startLevel };
   launchProblem(makeProblem(startLevel, topicId));
-}
-
-function beginCurriculumPilot() {
-  const engine = window.MathIbaBAOQuestionEngine;
-  const catalogTopic = engine?.catalog?.sections?.[0]?.topics?.[0];
-  if (!engine || !catalogTopic) { showToast('The offline curriculum generator could not be loaded.'); return; }
-  session = { mode: 'curriculum-topic', topicId: 'numbers', curriculumTopicId: catalogTopic.id, index: 0, startLevel: 1 };
-  launchProblem(engine.generate(catalogTopic.id, { level: 1 }));
-}
-
-function nextCurriculumProblem() {
-  const engine = window.MathIbaBAOQuestionEngine;
-  if (!engine || !session?.curriculumTopicId) { showToast('This curriculum pack is unavailable.'); return; }
-  session.index++;
-  launchProblem(engine.generate(session.curriculumTopicId, { level: session.startLevel || 1 }));
 }
 
 function getMathFieldValue(format = 'latex') {
@@ -660,7 +909,6 @@ function launchProblem(problem, resetSketch = true) {
   currentAttemptRecorded = false;
   selectedChoice = null;
   selectedPlotPoint = null;
-  selectedGraphPoints = [];
   if (resetSketch) resetSketchWorkspace();
   $('#next-actions').hidden = true;
   $('#answer-feedback').textContent = '';
@@ -676,19 +924,17 @@ function launchProblem(problem, resetSketch = true) {
   $('#dont-know').hidden = false;
   $('#problem-question').innerHTML = questionToHTML(problem);
   $('#problem-context').textContent = problem.context || '';
-  const sharedVisual = problem.visualSpec && window.MathIbaBAOVisuals ? window.MathIbaBAOVisuals.render(problem.visualSpec) : '';
-  const visualMarkup = sharedVisual || problem.visual || '';
-  $('#problem-visual').hidden = !visualMarkup;
-  $('#problem-visual').innerHTML = visualMarkup;
+  $('#problem-visual').hidden = !problem.visual;
+  $('#problem-visual').innerHTML = problem.visual || '';
   const choiceBox = $('#choice-options');
   choiceBox.hidden = !Array.isArray(problem.options);
   choiceBox.innerHTML = Array.isArray(problem.options) ? problem.options.map((option, index) => `<button class="choice-option" type="button" data-choice="${escapeHTML(option)}"><span class="choice-letter">${String.fromCharCode(65 + index)}</span><span>${escapeHTML(option)}</span></button>`).join('') : '';
-  const isPlot = !!problem.plotTask || !!problem.graphTask;
+  const isPlot = !!problem.plotTask;
   $('#graph-answer').hidden = !isPlot;
   if (isPlot) renderAnswerGraph();
   $('#answer-label').hidden = Array.isArray(problem.options) || isPlot;
   $('#math-editor-shell').hidden = Array.isArray(problem.options) || isPlot;
-  $('#problem-category').textContent = problem.category;
+  $('#problem-category').textContent = problem.challenge ? `Puzzle challenge · ${problem.category}` : problem.category;
   $('#problem-level-label').textContent = levelLabel(problem.level);
   $('#problem-difficulty').textContent = `Difficulty ${Math.max(1, Math.min(10, Math.round(problem.level % 1 ? 4 + problem.level % 1 * 5 : problem.level)))} / 10`;
   let countLabel = (session?.index || 0) + 1;
@@ -697,7 +943,7 @@ function launchProblem(problem, resetSketch = true) {
   $('#problem-number').textContent = `Problem ${String(countLabel).padStart(2, '0')}`;
   const modeLabels = {
     topic: `${getTopic(session.topicId).name} · Topic practice`,
-    'curriculum-topic': 'Counting and Number Recognition · Curriculum pilot',
+    'section-practice': `Section practice · ${session.sectionName}`,
     'daily-review': `${getTopic(session.topicId).name} · Daily review`,
     daily: `Daily Mode · ${getTopic(session.topicId).name}`,
     unlimited: `Unlimited Mode · ${getTopic(session.topicId).name}`,
@@ -759,42 +1005,18 @@ function questionToHTML(problem) {
 }
 
 function renderAnswerGraph() {
-  const host = $('#answer-graph');
-  const task = currentProblem?.graphTask;
-  const spec = task
-    ? { type: 'graph', xMin: task.xMin, xMax: task.xMax, yMin: task.yMin, yMax: task.yMax, xStep: 1, yStep: 2, caption: 'Coordinate plane · tap to plot two points' }
-    : { type: 'graph', xMin: -10, xMax: 10, yMin: -10, yMax: 10, xStep: 1, yStep: 1, caption: 'Coordinate plane · place the requested point' };
-  host.innerHTML = window.MathIbaBAOVisuals?.render(spec) || '';
-  const svg = host.querySelector('svg');
-  if (svg) {
-    svg.dataset.xmin = String(spec.xMin); svg.dataset.xmax = String(spec.xMax);
-    svg.dataset.ymin = String(spec.yMin); svg.dataset.ymax = String(spec.yMax);
-    svg.classList.add('answer-graph-svg');
-    const group = document.createElementNS('http://www.w3.org/2000/svg','g');
-    group.setAttribute('id','graph-response-points'); svg.appendChild(group);
+  const svg = $('#answer-graph');
+  const width = 360, height = 280, pad = 24, units = 10;
+  let lines = '';
+  for (let i=-units;i<=units;i++) {
+    const x = pad + (i + units) * (width - pad*2)/(units*2);
+    const y = pad + (units - i) * (height - pad*2)/(units*2);
+    lines += `<line x1="${x}" y1="${pad}" x2="${x}" y2="${height-pad}" class="graph-gridline"/><line x1="${pad}" y1="${y}" x2="${width-pad}" y2="${y}" class="graph-gridline"/>`;
   }
-  $('#plot-selection-label').textContent = task ? 'Tap two distinct points on the line.' : 'Tap the grid to place your point.';
+  const axisX = pad + units*(width-pad*2)/(units*2), axisY = pad + units*(height-pad*2)/(units*2);
+  svg.innerHTML = `<svg viewBox="0 0 ${width} ${height}" role="img" aria-label="Tap the coordinate plane to plot the requested point">${lines}<line x1="${pad}" y1="${axisY}" x2="${width-pad}" y2="${axisY}" class="graph-axis"/><line x1="${axisX}" y1="${pad}" x2="${axisX}" y2="${height-pad}" class="graph-axis"/><text x="${width-15}" y="${axisY-8}" class="graph-axis-label">x</text><text x="${axisX+8}" y="14" class="graph-axis-label">y</text><circle id="answer-graph-point" cx="0" cy="0" r="7" class="graph-user-point" opacity="0"/></svg>`;
+  $('#plot-selection-label').textContent = 'Tap the grid to place your point.';
 }
-function drawGraphResponse() {
-  const svg = $('#answer-graph svg');
-  const group = svg?.querySelector('#graph-response-points');
-  if (!svg || !group) return;
-  group.innerHTML = '';
-  const bounds = { xMin: Number(svg.dataset.xmin), xMax: Number(svg.dataset.xmax), yMin: Number(svg.dataset.ymin), yMax: Number(svg.dataset.ymax) };
-  const V = window.MathIbaBAOVisuals;
-  const coords = selectedGraphPoints.map(point => V.projectGraphPoint(point.x, point.y, bounds));
-  if (coords.length === 2) {
-    const line = document.createElementNS('http://www.w3.org/2000/svg','line');
-    line.setAttribute('x1',coords[0].x); line.setAttribute('y1',coords[0].y); line.setAttribute('x2',coords[1].x); line.setAttribute('y2',coords[1].y); line.setAttribute('class','vm-response-line'); group.appendChild(line);
-  }
-  coords.forEach((point,index) => {
-    const circle = document.createElementNS('http://www.w3.org/2000/svg','circle');
-    circle.setAttribute('cx',point.x); circle.setAttribute('cy',point.y); circle.setAttribute('r','6'); circle.setAttribute('class','vm-response-point'); group.appendChild(circle);
-    const label = document.createElementNS('http://www.w3.org/2000/svg','text');
-    label.setAttribute('x',point.x+9); label.setAttribute('y',point.y-9); label.setAttribute('class','vm-response-label'); label.textContent = String.fromCharCode(65+index); group.appendChild(label);
-  });
-}
-
 function updateProblemSkips() {
   $('#problem-skips').textContent = `${skipsLeft()} skips`;
   $('#skip-remaining').textContent = `${skipsLeft()} left`;
@@ -827,9 +1049,6 @@ function recordTopicResult(topicId, correct) {
 function recordHistory(problem, result, answer) {
   state.history.unshift({
     question: problem.question,
-    generator: problem.generator || null,
-    templateName: problem.templateName || null,
-    curriculumTopicId: problem.curriculumTopicId || null,
     category: problem.category,
     topicId: problem.topicId,
     level: levelLabel(problem.level),
@@ -953,7 +1172,7 @@ function completeDailySession() {
   showToast(`Daily Mode complete · ${state.daily.correct} first-try correct out of 15.`);
 }
 function unlimitedMasteryMet() {
-  return state.unlimited.currentAttempts >= 12 && state.unlimited.currentCorrect / Math.max(1, state.unlimited.currentAttempts) >= .8;
+  return window.MathIbaBAOProgression.hasMastery(state.unlimited.currentAttempts, state.unlimited.currentCorrect);
 }
 
 function formatAnswer(value) {
@@ -963,15 +1182,6 @@ function formatAnswer(value) {
 }
 function checkAnswer() {
   if (!currentProblem || solvedCurrent) return;
-  if (currentProblem.graphTask) {
-    if (selectedGraphPoints.length < 2) { $('#answer-feedback').textContent = `Plot two distinct points first (${selectedGraphPoints.length}/2 selected).`; $('#answer-feedback').className = 'answer-feedback'; return; }
-    const result = window.MathIbaBAOVisuals.checkLine(selectedGraphPoints, currentProblem.graphTask);
-    if (!result.valid && result.reason === 'vertical-line') { $('#answer-feedback').textContent = 'The two points must have different x-coordinates.'; $('#answer-feedback').className = 'answer-feedback'; return; }
-    if (!result.valid) { $('#answer-feedback').textContent = 'Please plot two valid points.'; $('#answer-feedback').className = 'answer-feedback'; return; }
-    if (result.correct) processCorrect(selectedGraphPoints.map(point => `(${point.x}, ${point.y})`).join(' and '));
-    else processIncorrect(selectedGraphPoints.map(point => `(${point.x}, ${point.y})`).join(' and '));
-    return;
-  }
   if (currentProblem.plotTask) {
     if (!selectedPlotPoint) { $('#answer-feedback').textContent = 'Plot a point on the coordinate plane first.'; $('#answer-feedback').className = 'answer-feedback'; return; }
     const isCorrect = selectedPlotPoint.x === currentProblem.plotTask.x && selectedPlotPoint.y === currentProblem.plotTask.y;
@@ -989,13 +1199,6 @@ function checkAnswer() {
   if (!field) { $('#answer-feedback').textContent = 'The math editor is still loading. Refresh while online, then try again.'; $('#answer-feedback').className = 'answer-feedback wrong'; return; }
   const input = getMathFieldValue('latex').trim();
   if (!input) { $('#answer-feedback').textContent = 'Enter a mathematical answer first.'; $('#answer-feedback').className = 'answer-feedback'; return; }
-  if (currentProblem.answerMode === 'coordinate-pair') {
-    const parts = input.replace(/[()]/g, '').split(/[;,]/).map(part => evaluateMathInput(part.trim()));
-    const expected = String(currentProblem.answer).split(',').map(Number);
-    const valid = parts.length === 2 && parts.every(Number.isFinite) && expected.length === 2 && parts.every((value,index) => Math.abs(value-expected[index]) < 1e-8);
-    if (valid) processCorrect(input); else processIncorrect(input);
-    return;
-  }
   const value = evaluateMathInput(input);
   if (value === null || !Number.isFinite(value)) {
     $('#answer-feedback').textContent = 'This checker currently evaluates numeric expressions, fractions, roots, powers, and common functions. This problem may need a different answer format.';
@@ -1018,7 +1221,6 @@ function nextProblem() {
     }
     launchProblem(makeProblem(session.levels[session.index])); return;
   }
-  if (session?.mode === 'curriculum-topic') { nextCurriculumProblem(); return; }
   if (session?.mode === 'daily') {
     if (state.daily.completed >= 15) { completeDailySession(); return; }
     session.index = state.daily.completed;
@@ -1028,14 +1230,15 @@ function nextProblem() {
     if (unlimitedMasteryMet()) {
       const completedTopic = getTopic(session.topicId);
       if (!state.unlimited.mastered.includes(completedTopic.id)) state.unlimited.mastered.push(completedTopic.id);
-      state.unlimited.topicIndex++;
+      state.unlimited.topicIndex = window.MathIbaBAOProgression.advanceIfMastered(state.unlimited.topicIndex, TOPICS.length, state.unlimited.currentAttempts, state.unlimited.currentCorrect);
       state.unlimited.currentAttempts = 0;
       state.unlimited.currentCorrect = 0;
       if (state.unlimited.topicIndex < TOPICS.length) {
         const nextTopic = TOPICS[state.unlimited.topicIndex];
         state.level = Math.max(state.level, nextTopic.range[0]);
         saveState(); updateUI();
-        showToast(`${completedTopic.name} mastered · next: ${nextTopic.name}`);
+        if (!isTopicPracticeReady(nextTopic.id)) { pauseAtUnavailableTopic(nextTopic); return; }
+        showToast(`${completedTopic.name} mastered · next in order: ${nextTopic.name}`);
         session.topicId = nextTopic.id;
         session.startLevel = clamp(state.level, nextTopic.range[0], nextTopic.range[1]);
         session.index = 0;
@@ -1047,6 +1250,10 @@ function nextProblem() {
     saveState(); updateUI();
     const level = clamp(Math.max(state.level, getTopic(session.topicId).range[0]), getTopic(session.topicId).range[0], getTopic(session.topicId).range[1]);
     launchProblem(makeProblem(level, session.topicId)); return;
+  }
+  if (session?.mode === 'section-practice') {
+    session.index++;
+    launchNextSectionProblem(); return;
   }
   if (session?.mode === 'topic' || session?.mode === 'daily-review') {
     session.index++;
@@ -1062,7 +1269,7 @@ function nextProblem() {
 function completeUnlimitedJourney() {
   $('#problem-screen').hidden = true; session = null; currentProblem = null;
   resetSketchWorkspace(); updateUI(); showView('home');
-  showToast('All current MathIbaBAO topic tracks mastered. You can restart Unlimited Mode from the beginning.');
+  showToast('All 280 MathIbaBAO topics mastered. You can restart Unlimited Mode from the beginning.');
 }
 function skipProblem() {
   if (solvedCurrent) { nextProblem(); return; }
@@ -1079,8 +1286,6 @@ function skipProblem() {
       showToast(`Placement complete · ${levelLabel(state.level)}`); return;
     }
     launchProblem(makeProblem(session.levels[session.index]));
-  } else if (session?.mode === 'curriculum-topic') {
-    nextCurriculumProblem();
   } else if (session?.mode === 'daily') {
     launchProblem(makeProblem(session.startLevel, session.topicId));
   } else if (session?.mode === 'unlimited') {
@@ -1537,7 +1742,6 @@ function importData(file) {
 // Event wiring
 $$('[data-nav]').forEach(button => button.addEventListener('click', () => showView(button.dataset.nav)));
 $('#placement-start').addEventListener('click', beginPlacement);
-$('#start-curriculum-pilot').addEventListener('click', beginCurriculumPilot);
 $('#adaptive-start').addEventListener('click', beginAdaptive);
 $('#problem-back').addEventListener('click', closeProblem);
 $('#problem-exit').addEventListener('click', closeProblem);
@@ -1553,32 +1757,7 @@ $('#toggle-latex-view').addEventListener('click', () => { const preview = $('#la
 $('#answer-field').addEventListener('input', updateLatexPreview);
 $('#answer-field').addEventListener('keydown', event => { if (event.key === 'Tab' && moveToNextMathPlaceholder()) event.preventDefault(); });
 $('#math-editor-shell').addEventListener('keydown', event => { if (event.target.id === 'answer-field' && event.key === 'Enter' && !event.shiftKey) { event.preventDefault(); checkAnswer(); } });
-$('#answer-graph').addEventListener('click', event => {
-  if (solvedCurrent || (!currentProblem?.plotTask && !currentProblem?.graphTask)) return;
-  const svg = event.target.closest('svg');
-  if (!svg || !window.MathIbaBAOVisuals) return;
-  const point = window.MathIbaBAOVisuals.graphToPoint(svg, event.clientX, event.clientY);
-  const graphBounds = currentProblem.graphTask || { xMin: -10, xMax: 10, yMin: -10, yMax: 10 };
-  const x = clamp(Math.round(point.x), graphBounds.xMin, graphBounds.xMax), y = clamp(Math.round(point.y), graphBounds.yMin, graphBounds.yMax);
-  if (currentProblem.plotTask) {
-    selectedPlotPoint = { x, y };
-    const group = svg.querySelector('#graph-response-points');
-    if (group) {
-      group.innerHTML = '';
-      const projected = window.MathIbaBAOVisuals.projectGraphPoint(x,y,{xMin:-10,xMax:10,yMin:-10,yMax:10});
-      const dot = document.createElementNS('http://www.w3.org/2000/svg','circle');
-      dot.setAttribute('cx',projected.x); dot.setAttribute('cy',projected.y); dot.setAttribute('r','7'); dot.setAttribute('class','vm-response-point'); group.appendChild(dot);
-      const label=document.createElementNS('http://www.w3.org/2000/svg','text'); label.setAttribute('x',projected.x+10); label.setAttribute('y',projected.y-10); label.setAttribute('class','vm-response-label'); label.textContent=`(${x}, ${y})`; group.appendChild(label);
-    }
-    $('#plot-selection-label').textContent = `Selected point: (${x}, ${y})`;
-    return;
-  }
-  const next = { x, y };
-  if (selectedGraphPoints.length >= 2) selectedGraphPoints = [];
-  if (!selectedGraphPoints.some(item => item.x === x && item.y === y)) selectedGraphPoints.push(next);
-  drawGraphResponse();
-  $('#plot-selection-label').textContent = `${selectedGraphPoints.length}/2 points: ${selectedGraphPoints.map(item=>`(${item.x}, ${item.y})`).join(' · ')}`;
-});
+$('#answer-graph').addEventListener('click', event => { if (!currentProblem?.plotTask || solvedCurrent) return; const point = event.target.closest('svg')?.createSVGPoint(); const svg = $('#answer-graph svg'); if (!point || !svg) return; point.x = event.clientX; point.y = event.clientY; const p = point.matrixTransform(svg.getScreenCTM().inverse()); const x = Math.round((p.x - 180) / 15.6); const y = Math.round((140 - p.y) / 11.6); selectedPlotPoint = { x: clamp(x, -10, 10), y: clamp(y, -10, 10) }; const cx = 24 + (selectedPlotPoint.x + 10) * 15.6; const cy = 24 + (10 - selectedPlotPoint.y) * 11.6; const dot = svg.querySelector('#answer-graph-point'); dot.setAttribute('cx', cx); dot.setAttribute('cy', cy); dot.setAttribute('opacity', '1'); $('#plot-selection-label').textContent = `Selected point: (${selectedPlotPoint.x}, ${selectedPlotPoint.y})`; });
 
 $('#next-problem').addEventListener('click', nextProblem);
 $('#skip-problem').addEventListener('click', skipProblem);
@@ -1615,9 +1794,20 @@ $('#topic-filters').addEventListener('click', event => {
   $$('.filter-pill').forEach(pill => pill.classList.toggle('selected', pill === button));
   renderTopics(button.dataset.filter);
 });
+$('#start-curriculum-pilot').addEventListener('click', () => beginTopic('s01-01-counting-and-number-recognition'));
+$('#sections-grid').addEventListener('click', event => {
+  const button = event.target.closest('[data-open-section]');
+  if (button) openSectionDetail(Number(button.dataset.openSection));
+});
+$('#back-to-sections').addEventListener('click', () => renderTopics($('.filter-pill.selected')?.dataset.filter || 'all'));
+$('#practice-whole-section').addEventListener('click', () => beginSectionPractice(Number($('#section-detail').dataset.sectionNumber)));
+$('#section-topics-grid').addEventListener('click', event => {
+  const button = event.target.closest('[data-practice-topic]');
+  if (button && !button.disabled) beginTopic(button.dataset.practiceTopic);
+});
 document.addEventListener('click', event => {
-  const topicButton = event.target.closest('[data-topic]');
-  if (topicButton) beginTopic(topicButton.dataset.topic);
+  const topicButton = event.target.closest('[data-practice-topic]');
+  if (topicButton && !topicButton.disabled && !$('#section-topics-grid').contains(topicButton)) beginTopic(topicButton.dataset.practiceTopic);
 });
 $('#clear-history').addEventListener('click', () => showModal('Clear problem history?', 'Your recent 30 problem records will be removed. Your overall statistics will remain.', 'Clear history', () => {
   state.history = []; saveState(); updateUI(); showToast('Problem history cleared.');
