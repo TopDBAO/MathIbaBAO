@@ -1102,6 +1102,13 @@ if (session?.mode === 'daily' && isCorrect) {
 }
 function showCompletedResult(isCorrect, detail) {
   solvedCurrent = true;
+
+  if (session?.mode === 'daily') {
+    state.daily.completed = Math.min(
+      15,
+      state.daily.completed + 1
+    );
+  }
   if (mathField) mathField.readOnly = true;
   $('#submit-answer').hidden = true;
   $('#skip-problem').hidden = true;
