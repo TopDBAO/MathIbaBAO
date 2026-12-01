@@ -544,8 +544,9 @@ function freshState() {
     profileName: 'Guest', placed: false, level: 1, curriculumVersion: CURRICULUM_VERSION,
     stats: { solved: 0, attempted: 0, correctFirst: 0, wrongTotal: 0, currentStreak: 0, bestStreak: 0, lastSolvedDate: null, correctRun: 0 },
     topicStats: {}, history: [],
-    daily: { date: localDateKey(), completed: 0, correct: 0, topicId: null, complete: false },
+    daily: { date: localDateKey(), completed: 0, correct: 0, topicId: null, level: null, lastTopicId: null, complete: false, pendingProblem: null, pendingAttemptRecorded: false, pendingHadWrong: false, pendingRetryUsed: false },
     unlimited: { topicIndex: 0, currentAttempts: 0, currentCorrect: 0, mastered: [], started: false },
+    adaptive: { topicIndex: 0, currentStreak: 0, mastered: [], started: false },
     skips: { date: localDateKey(), used: 0 }, sound: false
   };
 }
@@ -567,6 +568,7 @@ function loadState() {
       history: Array.isArray(parsed.history) ? parsed.history.slice(0, MAX_HISTORY) : [],
       daily: { ...base.daily, ...(parsed.daily || {}) },
       unlimited: { ...base.unlimited, ...(parsed.unlimited || {}) },
+      adaptive: { ...base.adaptive, ...(parsed.adaptive || {}) },
       skips: { ...base.skips, ...(parsed.skips || {}) }
     };
   } catch { return freshState(); }
@@ -575,6 +577,7 @@ let state = loadState();
 if (state.curriculumVersion !== CURRICULUM_VERSION) {
   // Old saves used 19 broad tracks. Do not translate those counters into mastery of 280 narrow topics.
   state.unlimited = { topicIndex: 0, currentAttempts: 0, currentCorrect: 0, mastered: [], started: false };
+  state.adaptive = { topicIndex: 0, currentStreak: 0, mastered: [], started: false };
   if (state.daily.topicId && !TOPICS.some(topic => topic.id === state.daily.topicId)) state.daily = { date: localDateKey(), completed: 0, correct: 0, topicId: null, complete: false };
   state.curriculumVersion = CURRICULUM_VERSION;
   try { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); } catch {}
@@ -601,7 +604,17 @@ function saveState() {
 }
 function ensureSkipDate() {
   if (state.skips.date !== localDateKey()) state.skips = { date: localDateKey(), used: 0 };
-  if (!state.daily || state.daily.date !== localDateKey()) state.daily = { date: localDateKey(), completed: 0, correct: 0, topicId: null, complete: false };
+  if (!state.daily || state.daily.date !== localDateKey()) {
+    const previousDailyTopic = state.daily?.topicId || state.daily?.lastTopicId || null;
+    state.daily = { date: localDateKey(), completed: 0, correct: 0, topicId: null, level: null, lastTopicId: previousDailyTopic, complete: false, pendingProblem: null, pendingAttemptRecorded: false, pendingHadWrong: false, pendingRetryUsed: false };
+  }
+  // Backfill fields for saves created before resumable Daily Mode was added.
+  if (!Object.prototype.hasOwnProperty.call(state.daily, 'pendingProblem')) state.daily.pendingProblem = null;
+  if (!Object.prototype.hasOwnProperty.call(state.daily, 'pendingAttemptRecorded')) state.daily.pendingAttemptRecorded = false;
+  if (!Object.prototype.hasOwnProperty.call(state.daily, 'pendingHadWrong')) state.daily.pendingHadWrong = false;
+  if (!Object.prototype.hasOwnProperty.call(state.daily, 'pendingRetryUsed')) state.daily.pendingRetryUsed = false;
+  if (!Object.prototype.hasOwnProperty.call(state.daily, 'lastTopicId')) state.daily.lastTopicId = null;
+  if (!Object.prototype.hasOwnProperty.call(state.daily, 'level')) state.daily.level = null;
 }
 function skipsLeft() { ensureSkipDate(); return Math.max(0, 3 - state.skips.used); }
 function accuracy() {
@@ -613,7 +626,10 @@ function updateUI() {
   const level = state.placed ? levelLabel(state.level) : 'Placement needed';
   $('#header-level').textContent = level;
   $('#home-level').textContent = state.placed ? levelLabel(state.level) : '—';
-  $('#home-level-caption').textContent = state.placed ? 'Adaptive level · keeps adjusting' : 'Complete placement to begin';
+  const currentAdaptiveTopic = TOPICS[Math.min(state.adaptive.topicIndex, TOPICS.length - 1)];
+  $('#home-level-caption').textContent = state.placed
+    ? `Adaptive path · ${currentAdaptiveTopic?.name || 'Journey complete'}`
+    : 'Complete placement to begin';
   $('#level-track-fill').style.width = `${state.placed ? ((state.level % 1) * 100) : 0}%`;
   $('#home-solved').textContent = state.stats.solved;
   $('#home-accuracy').textContent = accuracy() === null ? '—' : `${accuracy()}%`;
@@ -622,9 +638,15 @@ function updateUI() {
   $('#skip-pips').innerHTML = Array.from({ length: 3 }, (_, i) => `<span class="${i < state.skips.used ? 'used' : ''}"></span>`).join('');
   $('#today-date').textContent = new Date().toLocaleDateString('en-PH', { timeZone: 'Asia/Manila', month: 'short', day: 'numeric' });
   $('#placement-card').hidden = state.placed;
-  $('#adaptive-start').textContent = state.placed ? 'Start adaptive session →' : 'Start placement run →';
+  $('#adaptive-start').textContent = state.placed
+    ? (state.adaptive.topicIndex >= TOPICS.length ? 'Restart adaptive progression →' : state.adaptive.started ? 'Continue adaptive progression →' : 'Start adaptive progression →')
+    : 'Start placement run →';
   $('#progress-level-value').textContent = state.placed ? levelLabel(state.level) : 'Not placed';
-  $('#progress-level-sub').textContent = state.placed ? 'Your adaptive level rises as your accuracy and consistency improve.' : 'Complete a placement run to establish your starting level.';
+  $('#progress-level-sub').textContent = state.placed
+    ? (state.adaptive.topicIndex >= TOPICS.length
+      ? 'All curriculum topics completed. Start again to repeat the adaptive path.'
+      : `Topic ${state.adaptive.topicIndex + 1} of ${TOPICS.length} · ${state.adaptive.currentStreak}/${window.MathIbaBAOProgression.ADAPTIVE_REQUIRED_STREAK} consecutive first-try correct to advance.`)
+    : 'Complete a placement run to establish your starting level.';
   $('#progress-level-fill').style.width = state.placed ? `${Math.min(100, state.level / 15 * 100)}%` : '0%';
   $('#metric-solved').textContent = state.stats.solved;
   $('#metric-accuracy').textContent = accuracy() === null ? '—' : `${accuracy()}%`;
@@ -638,21 +660,18 @@ function updateUI() {
   $('#daily-progress-fill').style.width = `${dailyPct}%`;
   $('#daily-progress-label').textContent = `${state.daily.completed} / 15 completed`;
   const suggestedTopic = state.daily.topicId ? getTopic(state.daily.topicId) : getDailyTopic();
-  $('#daily-topic-label').textContent = suggestedTopic ? suggestedTopic.name : 'Daily topic';
-$('#daily-complete-note').hidden = !state.daily.complete;
-$('#start-daily').disabled = state.daily.complete;
-
-if (state.daily.complete) {
-  $('#start-daily').textContent = 'Daily session complete ✓';
-} else if (state.daily.completed >= 15) {
-  $('#start-daily').textContent = 'Finish daily session →';
-} else if (state.daily.completed > 0) {
-  $('#start-daily').textContent = 'Resume daily session →';
-} else {
-  $('#start-daily').textContent = 'Start daily session →';
-}
+  $('#daily-topic-label').textContent = suggestedTopic ? suggestedTopic.name : 'No ready topic packs';
+  $('#daily-complete-note').hidden = !state.daily.complete;
+  $('#start-daily').disabled = state.daily.complete;
+  $('#start-daily').textContent = state.daily.complete
+    ? 'Daily session complete ✓'
+    : state.daily.completed >= 15
+      ? 'Finish daily session →'
+      : state.daily.completed > 0 || state.daily.pendingProblem
+        ? 'Resume daily session →'
+        : 'Start daily session →';
   $('#daily-review').hidden = !state.daily.complete;
-  $('#daily-review').textContent = state.daily.complete ? `Practice ${suggestedTopic.name} again →` : 'Continue practicing today’s topic →';
+  $('#daily-review').textContent = state.daily.complete && suggestedTopic ? `Practice ${suggestedTopic.name} again →` : 'Continue practicing today’s topic →';
   const currentUnlimitedTopic = TOPICS[Math.min(state.unlimited.topicIndex, TOPICS.length - 1)];
   $('#unlimited-current').textContent = state.unlimited.topicIndex >= TOPICS.length ? 'All 280 topics mastered' : `Topic ${state.unlimited.topicIndex + 1} of ${TOPICS.length} · ${currentUnlimitedTopic.name} · ${state.unlimited.currentAttempts}/12 attempts`;
   renderMastery();
@@ -821,36 +840,86 @@ function beginPlacement() {
 }
 function beginAdaptive() {
   if (!state.placed) { beginPlacement(); return; }
-  session = { mode: 'adaptive', topicId: null, index: 0 };
-  launchProblem(makeProblem(state.level));
+  if (state.adaptive.topicIndex >= TOPICS.length) {
+    state.adaptive = { topicIndex: 0, currentStreak: 0, mastered: [], started: false };
+  }
+  if (window.MathIbaBAOProgression.hasAdaptiveMastery(state.adaptive.currentStreak)) {
+    const nextTopic = advanceAdaptiveTopicIfMastered();
+    if (!nextTopic) return;
+  }
+  state.adaptive.topicIndex = Math.max(0, Math.min(state.adaptive.topicIndex || 0, TOPICS.length - 1));
+  state.adaptive.started = true;
+  const topic = TOPICS[state.adaptive.topicIndex];
+  if (!topic || !isTopicPracticeReady(topic.id)) { if (topic) pauseAtUnavailableTopic(topic); else showToast('No curriculum topics are available yet.'); return; }
+  const level = topicLevel(topic);
+  session = { mode: 'adaptive', topicId: topic.id, index: 0, startLevel: level };
+  saveState();
+  launchProblem(makeProblem(level, topic.id));
 }
 function topicLevel(topic) {
-  // Use the user's placement level when it belongs to this topic's grade band;
-  // otherwise use the lower bound so a topic can still be practiced at its intended entry level.
+  // Keep practice near the user's current level while respecting this topic's grade band.
   return clamp(state.level || topic.range[0], topic.range[0], topic.range[1]);
 }
 function getDailyTopic() {
   const level = state.placed ? state.level : 1;
-  const options = TOPICS.filter(topic => topic.range[0] <= level && topic.range[1] >= level && isTopicPracticeReady(topic.id));
-  if (!options.length) return TOPICS[0];
+  const options = TOPICS.filter(topic => isTopicPracticeReady(topic.id));
   const dayNumber = Math.floor(Date.parse(`${localDateKey()}T00:00:00+08:00`) / 86400000);
-  return options[((dayNumber % options.length) + options.length) % options.length];
+  const topicId = window.MathIbaBAOProgression.selectDailyTopic(options, level, state.daily?.lastTopicId || null, dayNumber);
+  return topicId ? getTopic(topicId) : null;
 }
 function beginDaily() {
   if (!state.placed) { beginPlacement(); showToast('Complete placement first. Daily Mode will use your assessed level.'); return; }
   ensureSkipDate();
-  if (state.daily.complete) {
-  showToast('Today’s Daily Mode is already complete.');
-  return;
-}
+  if (state.daily.complete) { showToast('Today’s Daily Mode is already complete.'); return; }
 
-if (state.daily.completed >= 15) {
-  completeDailySession();
-  return;
-}
-  if (!state.daily.topicId) state.daily.topicId = getDailyTopic().id;
+  // Older builds counted the first answer attempt as a completed question.
+  // If such a save is sitting at 15/15 but was never finalized, reopen the
+  // fifteenth slot instead of leaving the Resume button stuck.
+  if (state.daily.completed >= 15 && !state.daily.pendingProblem) {
+    state.daily.completed = 14;
+    state.daily.complete = false;
+  }
+
+  if (!state.daily.topicId) {
+    const selectedTopic = getDailyTopic();
+    if (!selectedTopic) { showToast('Daily Mode has no validated topic packs available yet.'); return; }
+    state.daily.topicId = selectedTopic.id;
+    state.daily.level = state.level;
+  }
+  const topic = getTopic(state.daily.topicId);
+  const pending = state.daily.pendingProblem && state.daily.pendingProblem.topicId === topic.id
+    ? state.daily.pendingProblem
+    : null;
+  const pendingFlags = {
+    attemptRecorded: !!state.daily.pendingAttemptRecorded,
+    hadWrong: !!state.daily.pendingHadWrong,
+    retryUsed: !!state.daily.pendingRetryUsed
+  };
+
+  if (typeof state.daily.level !== 'number' || !Number.isFinite(state.daily.level)) state.daily.level = topicLevel(topic);
+  session = { mode: 'daily', topicId: topic.id, index: state.daily.completed, startLevel: clamp(state.daily.level, topic.range[0], topic.range[1]) };
+  if (pending) {
+    launchProblem(pending);
+    // launchProblem initializes a fresh question by default; restore the
+    // saved first-attempt/retry state after rendering the pending problem.
+    currentAttemptRecorded = pendingFlags.attemptRecorded;
+    currentHadWrong = pendingFlags.hadWrong;
+    currentRetryUsed = pendingFlags.retryUsed;
+    state.daily.pendingProblem = pending;
+    state.daily.pendingAttemptRecorded = pendingFlags.attemptRecorded;
+    state.daily.pendingHadWrong = pendingFlags.hadWrong;
+    state.daily.pendingRetryUsed = pendingFlags.retryUsed;
+    if (pendingFlags.hadWrong) {
+      $('#answer-feedback').textContent = pendingFlags.retryUsed
+        ? 'Your first attempt was incorrect. The remaining retry is ready.'
+        : 'Your previous attempt was incorrect. You have one more attempt.';
+      $('#answer-feedback').className = 'answer-feedback wrong';
+    }
+    saveState();
+    return;
+  }
+
   saveState();
-  session = { mode: 'daily', topicId: state.daily.topicId, index: state.daily.completed, startLevel: topicLevel(getTopic(state.daily.topicId)) };
   launchProblem(makeProblem(session.startLevel, session.topicId));
 }
 function beginDailyReview() {
@@ -965,11 +1034,20 @@ function launchProblem(problem, resetSketch = true) {
     daily: `Daily Mode · ${getTopic(session.topicId).name}`,
     unlimited: `Unlimited Mode · ${getTopic(session.topicId).name}`,
     placement: `Placement run · ${session.index + 1} of 10`,
-    adaptive: 'Adaptive progression'
+    adaptive: session?.topicId ? `${getTopic(session.topicId).name} · Adaptive progression · ${state.adaptive.currentStreak}/${window.MathIbaBAOProgression.ADAPTIVE_REQUIRED_STREAK} streak` : 'Adaptive progression'
   };
   $('#problem-track-label').textContent = modeLabels[session?.mode] || 'Mathematics practice';
-  if (session?.mode === 'daily') $('#problem-progress-bar').style.width = `${Math.min(100, state.daily.completed / 15 * 100)}%`;
+  if (session?.mode === 'daily') {
+    $('#problem-progress-bar').style.width = `${Math.min(100, state.daily.completed / 15 * 100)}%`;
+    // Save the exact question so Resume Daily can restore an unfinished problem.
+    state.daily.pendingProblem = problem;
+    state.daily.pendingAttemptRecorded = false;
+    state.daily.pendingHadWrong = false;
+    state.daily.pendingRetryUsed = false;
+    saveState();
+  }
   else if (session?.mode === 'unlimited') $('#problem-progress-bar').style.width = `${Math.min(100, state.unlimited.currentAttempts / 12 * 100)}%`;
+  else if (session?.mode === 'adaptive') $('#problem-progress-bar').style.width = `${Math.min(100, state.adaptive.currentStreak / window.MathIbaBAOProgression.ADAPTIVE_REQUIRED_STREAK * 100)}%`;
   else $('#problem-progress-bar').style.width = session?.mode === 'placement' ? `${(session.index + 1) / 10 * 100}%` : '0%';
   updateProblemSkips();
   if (window.MathJax?.typesetPromise) window.MathJax.typesetPromise([$('#problem-question'), $('#problem-visual')]).catch(() => {});
@@ -1091,23 +1169,34 @@ function recordFirstAttempt(isCorrect, answer) {
     currentHadWrong = true;
   }
   recordTopicResult(currentProblem.topicId, isCorrect);
-if (session?.mode === 'daily' && isCorrect) {
-  state.daily.correct++;
-}
+  if (session?.mode === 'daily') {
+    // Daily completion increments only when this question is fully resolved.
+    // First-attempt accuracy is still recorded immediately and is never erased by a retry.
+    state.daily.pendingAttemptRecorded = true;
+    state.daily.pendingHadWrong = !isCorrect;
+    state.daily.pendingRetryUsed = currentRetryUsed;
+    if (isCorrect) state.daily.correct++;
+  }
   if (session?.mode === 'unlimited') {
     state.unlimited.currentAttempts++;
     if (isCorrect) state.unlimited.currentCorrect++;
+  }
+  if (session?.mode === 'adaptive') {
+    state.adaptive.currentStreak = isCorrect ? state.adaptive.currentStreak + 1 : 0;
+    $('#problem-progress-bar').style.width = `${Math.min(100, state.adaptive.currentStreak / window.MathIbaBAOProgression.ADAPTIVE_REQUIRED_STREAK * 100)}%`;
+    $('#problem-track-label').textContent = `${getTopic(session.topicId).name} · Adaptive progression · ${state.adaptive.currentStreak}/${window.MathIbaBAOProgression.ADAPTIVE_REQUIRED_STREAK} streak`;
   }
   if (session?.mode === 'placement' && isCorrect) placementCorrectCount++;
 }
 function showCompletedResult(isCorrect, detail) {
   solvedCurrent = true;
-
-  if (session?.mode === 'daily') {
-    state.daily.completed = Math.min(
-      15,
-      state.daily.completed + 1
-    );
+  if (session?.mode === 'daily' && state.daily.pendingProblem) {
+    state.daily.completed = Math.min(15, state.daily.completed + 1);
+    state.daily.pendingProblem = null;
+    state.daily.pendingAttemptRecorded = false;
+    state.daily.pendingHadWrong = false;
+    state.daily.pendingRetryUsed = false;
+    if (state.daily.completed >= 15) state.daily.complete = true;
   }
   if (mathField) mathField.readOnly = true;
   $('#submit-answer').hidden = true;
@@ -1129,6 +1218,11 @@ function processIncorrect(answer) {
   }
   if (!currentRetryUsed) {
     currentRetryUsed = true;
+    if (session?.mode === 'daily') {
+      state.daily.pendingAttemptRecorded = true;
+      state.daily.pendingHadWrong = true;
+      state.daily.pendingRetryUsed = true;
+    }
     $('#answer-feedback').textContent = 'Not quite. You have one more attempt on this question.';
     $('#answer-feedback').className = 'answer-feedback wrong';
     if (mathField) mathField.focus();
@@ -1157,15 +1251,7 @@ function processCorrect(answer) {
   state.stats.solved++;
   state.stats.lastSolvedDate = localDateKey();
   recordHistory(currentProblem, 'correct', answer);
-  if (session?.mode === 'adaptive') {
-    if (!currentHadWrong && state.stats.correctRun >= 3) {
-      const step = state.stats.correctRun % 3 === 0 ? .35 : .15;
-      const candidate = Number((state.level + step).toFixed(2));
-      const currentGrade = Math.floor(state.level);
-      if (Math.floor(candidate) > currentGrade && !hasMasteredCurrentBand(currentGrade)) state.level = Math.min(candidate, currentGrade + .95);
-      else state.level = clamp(candidate, 1, 15);
-    }
-  } else if (session?.mode === 'topic' || session?.mode === 'daily-review') {
+  if (session?.mode === 'topic' || session?.mode === 'daily-review') {
     session.topicLevel = clamp((session.topicLevel || session.startLevel) + (state.stats.currentStreak % 3 === 0 ? .25 : .08), getTopic(session.topicId).range[0], getTopic(session.topicId).range[1]);
   }
   const note = currentHadWrong
@@ -1285,8 +1371,19 @@ function nextProblem() {
     launchProblem(makeProblem(level, session.topicId)); return;
   }
   if (session?.mode === 'adaptive') {
+    if (window.MathIbaBAOProgression.hasAdaptiveMastery(state.adaptive.currentStreak)) {
+      const nextTopic = advanceAdaptiveTopicIfMastered();
+      if (!nextTopic) return;
+      session.topicId = nextTopic.id;
+      session.startLevel = topicLevel(nextTopic);
+      session.index = 0;
+      launchProblem(makeProblem(session.startLevel, nextTopic.id)); return;
+    }
     session.index++;
-    launchProblem(makeProblem(state.level));
+    const topic = getTopic(session.topicId);
+    const level = topicLevel(topic);
+    saveState(); updateUI();
+    launchProblem(makeProblem(level, topic.id));
   }
 }
 function completeUnlimitedJourney() {
@@ -1294,12 +1391,41 @@ function completeUnlimitedJourney() {
   resetSketchWorkspace(); updateUI(); showView('home');
   showToast('All 280 MathIbaBAO topics mastered. You can restart Unlimited Mode from the beginning.');
 }
+function completeAdaptiveJourney() {
+  $('#problem-screen').hidden = true; session = null; currentProblem = null;
+  resetSketchWorkspace(); updateUI(); showView('home');
+  showToast('Adaptive Progression complete · all 280 topics cleared with five correct answers in a row.');
+}
+function advanceAdaptiveTopicIfMastered() {
+  if (!window.MathIbaBAOProgression.hasAdaptiveMastery(state.adaptive.currentStreak)) return null;
+  const completedTopic = TOPICS[state.adaptive.topicIndex];
+  if (!completedTopic) {
+    state.adaptive.currentStreak = 0;
+    saveState();
+    return null;
+  }
+
+  if (!state.adaptive.mastered.includes(completedTopic.id)) state.adaptive.mastered.push(completedTopic.id);
+  state.adaptive.topicIndex = window.MathIbaBAOProgression.nextTopicIndex(state.adaptive.topicIndex, TOPICS.length);
+  state.adaptive.currentStreak = 0;
+  if (state.adaptive.topicIndex >= TOPICS.length) {
+    saveState(); completeAdaptiveJourney(); return null;
+  }
+
+  const nextTopic = TOPICS[state.adaptive.topicIndex];
+  state.level = Math.max(state.level, nextTopic.range[0]);
+  saveState(); updateUI();
+  if (!isTopicPracticeReady(nextTopic.id)) { pauseAtUnavailableTopic(nextTopic); return null; }
+  showToast(`${completedTopic.name} cleared · next topic: ${nextTopic.name}`);
+  return nextTopic;
+}
 function skipProblem() {
   if (solvedCurrent) { nextProblem(); return; }
   if (skipsLeft() <= 0) { showToast('You have used all three skips for today.'); return; }
   state.skips.used++;
   recordHistory(currentProblem, 'skipped', 'Skipped');
   state.stats.currentStreak = 0; state.stats.correctRun = 0;
+  if (session?.mode === 'adaptive') state.adaptive.currentStreak = 0;
   saveState(); updateProblemSkips();
   if (session?.mode === 'placement') {
     session.index++;
@@ -1755,7 +1881,7 @@ function importData(file) {
       const parsed = JSON.parse(reader.result);
       if (!parsed || typeof parsed !== 'object' || !parsed.stats || !Array.isArray(parsed.history)) throw new Error('Invalid backup');
       const fresh = freshState();
-      state = { ...fresh, ...parsed, stats: { ...fresh.stats, ...parsed.stats }, daily: { ...fresh.daily, ...(parsed.daily || {}) }, unlimited: { ...fresh.unlimited, ...(parsed.unlimited || {}) }, skips: { ...fresh.skips, ...(parsed.skips || {}) }, history: parsed.history.slice(0, MAX_HISTORY), topicStats: parsed.topicStats || {} };
+      state = { ...fresh, ...parsed, stats: { ...fresh.stats, ...parsed.stats }, daily: { ...fresh.daily, ...(parsed.daily || {}) }, unlimited: { ...fresh.unlimited, ...(parsed.unlimited || {}) }, adaptive: { ...fresh.adaptive, ...(parsed.adaptive || {}) }, skips: { ...fresh.skips, ...(parsed.skips || {}) }, history: parsed.history.slice(0, MAX_HISTORY), topicStats: parsed.topicStats || {} };
       saveState(); updateUI(); showToast('Progress restored on this device.');
     } catch { showToast('That file is not a valid MathIbaBAO backup.'); }
   };

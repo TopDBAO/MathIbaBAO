@@ -1,4 +1,4 @@
-const CACHE_NAME = 'mathibabao-core-v12';
+const CACHE_NAME = 'mathibabao-core-v13';
 const APP_FILES = [
   './', './index.html', './styles.css', './app.js',
   './curriculum-catalog.js', './curriculum-catalog.json',

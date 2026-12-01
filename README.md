@@ -18,8 +18,9 @@ Similarly, the engine performs structural validation (question exists, answer ex
 
 ## Practice modes
 
-- **Daily Mode:** 15 questions tied to one automatically selected topic. Daily completion does not block further topic practice.
+- **Daily Mode:** 15 questions from one ready topic at or nearest to the learner's current level. The topic changes each day when another ready topic is available; the current day's topic stays fixed for resume. Daily completion does not block further topic practice.
 - **Unlimited Mode:** follows the 280 topics in strict catalog order. A topic advances after at least 12 first attempts and at least 80% first-attempt accuracy. Retries do not erase a first-attempt mistake. No unattempted topic is skipped.
+- **Adaptive Progression:** follows the same 280-topic order as Unlimited Mode, but advances after five consecutive first-attempt correct answers on the current topic. A wrong first attempt or a skipped question resets that streak.
 - **Section practice:** opens a selected section and cycles through all 20 topics in catalog order.
 - **Topic practice:** opens one selected topic only. It does not change Unlimited Mode's curriculum cursor.
 - **Retain:** practice weak or previously attempted topics separately from the main progression.
